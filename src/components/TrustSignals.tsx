@@ -19,9 +19,9 @@ export default function TrustSignals() {
       icon: '💰',
     },
     {
-      label: 'License',
-      value: siteDetails.agent.license,
-      icon: '✅',
+      label: 'BHHS Listing Awards',
+      value: 'Multiple',
+      icon: '🏅',
     },
   ];
 

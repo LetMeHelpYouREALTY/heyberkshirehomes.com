@@ -6,6 +6,7 @@ import { Inter, Manrope } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import FUBPixel from "@/components/FUBPixel";
+import CalendlyScripts from "@/components/calendly/CalendlyScripts";
 import { siteDetails } from '@/data/siteDetails';
 import { rootSiteMetadata } from '@/lib/site-metadata';
 
@@ -40,6 +41,7 @@ export default function RootLayout({
           type="module"
           strategy="lazyOnload"
         />
+        <CalendlyScripts />
         <FUBPixel />
         {siteDetails.googleAnalyticsId && <GoogleAnalytics gaId={siteDetails.googleAnalyticsId} />}
         <Header />

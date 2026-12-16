@@ -1,7 +1,9 @@
-import RealScoutWidgetLazy from '@/components/RealScoutWidgetLazy';
 import CTASection from '@/components/CTASection';
-import Container from '@/components/Container';
 import Section from '@/components/Section';
+import PageHero from '@/components/PageHero';
+import HeroRealScoutBand from '@/components/HeroRealScoutBand';
+import ListingExpertAwardsStrip from '@/components/ListingExpertAwardsStrip';
+import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection';
 import Link from 'next/link';
 import { getCommunitiesByCategory } from '@/data/communities';
 import { siteDetails } from '@/data/siteDetails';
@@ -9,8 +11,8 @@ import SchemaMarkup from '@/components/SchemaMarkup';
 import { generateBreadcrumbSchema } from '@/lib/schema';
 
 export const metadata = {
-  title: 'Luxury Homes Las Vegas | $800K-$10M+ Estates | Dr. Jan Duffy',
-  description: 'Discover luxury homes in Las Vegas from $800K to $10M+. Communities including The Ridges, The Summit, and Red Rock Country Club.',
+  title: 'Luxury Homes NV · CA · AZ | BHHS Listing Expert | Dr. Jan Duffy',
+  description: `Search luxury homes from $800K+ with ${siteDetails.agent.listingExpertTitle}. ${siteDetails.agent.listingAwards}. The Ridges, Summerlin, Henderson, and tri-state BHHS inventory.`,
 };
 
 const luxuryCommunities = getCommunitiesByCategory('luxury');
@@ -25,19 +27,20 @@ export default function LuxuryHomesPage() {
     <>
       <SchemaMarkup schemas={[generateBreadcrumbSchema(breadcrumbs)]} />
 
-      {/* Hero */}
-      <section className="relative bg-gradient-to-br from-primary via-primary-accent to-secondary text-white py-20">
-        <Container>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 font-display">
-            Luxury Homes Las Vegas
-          </h1>
-          <p className="text-xl text-white/90 max-w-3xl">
-            Discover exceptional estates from $800K to $10M+ in Las Vegas's most
-            communities. White-glove service, discretion, and
-            unparalleled expertise.
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="Berkshire Hathaway HomeServices luxury"
+        title="Luxury Homes in Las Vegas, California & Arizona"
+        subtitle={`Search $800K–$10M+ estates with ${siteDetails.agent.name}, ${siteDetails.agent.listingExpertTitle.toLowerCase()} with ${siteDetails.agent.listingAwards.toLowerCase()}.`}
+        imageSrc="/images/luxury/luxury-estate-exterior.jpg"
+        imageAlt="Luxury estate with pool in Las Vegas Nevada"
+      />
+      <ListingExpertAwardsStrip />
+      <HeroRealScoutBand
+        widgetId="luxury-hero-listings"
+        priceMin={800000}
+        title="Search Luxury MLS Listings Now"
+        description="Guard-gated, golf, and custom estates across Las Vegas, Henderson, Summerlin, and select California and Arizona markets."
+      />
 
       {/* Overview */}
       <Section
@@ -183,18 +186,12 @@ export default function LuxuryHomesPage() {
         </div>
       </Section>
 
-      {/* RealScout Widget */}
-      <Section
-        id="search"
-        title="Search Luxury Homes"
-        description="Browse active luxury listings in Las Vegas"
-        className="bg-warm-gray"
-      >
-        <RealScoutWidgetLazy
-          priceMin={800000}
-          className="min-h-[600px]"
-        />
-      </Section>
+      <CalendlyBookingSection
+        persona="all"
+        pagePath="/luxury-homes"
+        title="List or Tour a Luxury Home with Dr. Jan Duffy"
+        description="Listing consultation for sellers; buyer consultation for active searchers; 15-minute market call for California or Arizona relocation questions."
+      />
 
       <CTASection
         title="Ready to Explore Luxury Homes?"

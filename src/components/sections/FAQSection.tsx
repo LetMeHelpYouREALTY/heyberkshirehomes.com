@@ -1,6 +1,7 @@
 import Section from '../Section';
 import SchemaMarkup from '../SchemaMarkup';
 import { generateFAQSchema } from '@/lib/schema';
+import { siteDetails } from '@/data/siteDetails';
 
 const faqs = [
   {
@@ -22,6 +23,11 @@ const faqs = [
     question: 'Do you help with home valuations?',
     answer:
       'Yes — and our valuations are based on closed MLS data, not algorithm estimates. With 35+ years and $127M+ in Las Vegas sales, we know what the market actually pays for specific streets, lot premiums, and upgrades. Text 702-500-1955 to schedule a no-obligation valuation.',
+  },
+  {
+    question: 'Why list with Dr. Jan Duffy and Berkshire Hathaway HomeServices?',
+    answer:
+      `${siteDetails.agent.name} is a ${siteDetails.agent.listingExpertTitle.toLowerCase()} with ${siteDetails.agent.listingAwards.toLowerCase()}. Sellers get subdivision-level comps and launch plans; buyers search live MLS inventory through the same BHHS network across Nevada, California, and Arizona.`,
   },
   {
     question: 'What makes Berkshire Hathaway HomeServices different from other brokerages?',

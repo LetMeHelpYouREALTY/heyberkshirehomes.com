@@ -1,7 +1,10 @@
-import RealScoutWidgetLazy from '@/components/RealScoutWidgetLazy';
 import CTASection from '@/components/CTASection';
-import Container from '@/components/Container';
 import Section from '@/components/Section';
+import PageHero from '@/components/PageHero';
+import HeroRealScoutBand from '@/components/HeroRealScoutBand';
+import ListingExpertAwardsStrip from '@/components/ListingExpertAwardsStrip';
+import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection';
+import { marketingHeroImages } from '@/lib/marketing-heroes';
 import { siteDetails } from '@/data/siteDetails';
 import SchemaMarkup from '@/components/SchemaMarkup';
 import { generateBreadcrumbSchema } from '@/lib/schema';
@@ -29,18 +32,15 @@ export default function NewConstructionPage() {
     <>
       <SchemaMarkup schemas={[generateBreadcrumbSchema(breadcrumbs)]} />
 
-      {/* Hero */}
-      <section className="relative bg-gradient-to-br from-primary via-primary-accent to-secondary text-white py-20">
-        <Container>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 font-display">
-            New Construction Homes Las Vegas
-          </h1>
-          <p className="text-xl text-white/90 max-w-3xl">
-            Discover brand new homes from Las Vegas's top builders. Current
-            incentives, warranties, and the latest designs await.
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="BHHS new construction"
+        title="New Luxury Construction in Las Vegas"
+        subtitle={`Builder incentives, lot premiums, and MLS resale comps — search with ${siteDetails.agent.name}, ${siteDetails.agent.listingExpertTitle.toLowerCase()}.`}
+        imageSrc={marketingHeroImages.buyerSearch}
+        imageAlt="New construction luxury home in Las Vegas"
+      />
+      <ListingExpertAwardsStrip />
+      <HeroRealScoutBand widgetId="new-construction-hero-listings" />
 
       {/* Overview */}
       <Section
@@ -257,17 +257,7 @@ export default function NewConstructionPage() {
         </div>
       </Section>
 
-      {/* RealScout Widget */}
-      <Section
-        id="search"
-        title="Search New Construction"
-        description="Browse new construction listings and communities"
-        className="bg-warm-gray"
-      >
-        <RealScoutWidgetLazy
-          className="min-h-[600px]"
-        />
-      </Section>
+      <CalendlyBookingSection persona="buyer" pagePath="/new-construction" />
 
       <CTASection
         title="Ready to Explore New Construction?"

@@ -6,40 +6,55 @@ export interface SchemaMarkup {
   [key: string]: unknown;
 }
 
+function postalAddress() {
+  const { officeAddress } = siteDetails.contact;
+  return {
+    '@type': 'PostalAddress',
+    streetAddress: officeAddress.street,
+    addressLocality: officeAddress.city,
+    addressRegion: officeAddress.state,
+    postalCode: officeAddress.zip,
+    addressCountry: 'US',
+  };
+}
+
 export function generateOrganizationSchema(): SchemaMarkup {
   return {
     '@context': 'https://schema.org',
     '@type': 'RealEstateAgent',
     '@id': `${siteDetails.siteUrl}/#organization`,
     name: siteDetails.agent.name,
+    jobTitle: siteDetails.agent.listingExpertTitle,
     url: siteDetails.siteUrl,
     logo: `${siteDetails.siteUrl}${siteDetails.siteLogo}`,
-    image: `${siteDetails.siteUrl}${siteDetails.siteLogo}`,
+    image: `${siteDetails.siteUrl}/images/dr-jan-duffy.png`,
     description: siteDetails.metadata.description,
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: siteDetails.contact.officeAddress.city,
-      addressRegion: siteDetails.contact.officeAddress.state,
-      addressCountry: 'US',
-    },
+    address: postalAddress(),
     telephone: siteDetails.contact.primaryPhone,
     email: siteDetails.contact.email.toLowerCase(),
+    areaServed: siteDetails.agent.serviceAreas.map((name) => ({
+      '@type': 'AdministrativeArea',
+      name,
+    })),
     sameAs: [
       siteDetails.social.facebook,
       siteDetails.social.instagram,
       siteDetails.social.linkedin,
     ].filter(Boolean),
     memberOf: {
-      '@type': 'RealEstateAgent',
+      '@type': 'Organization',
       name: siteDetails.agent.brokerage,
     },
+    award: siteDetails.agent.listingAwards,
     knowsAbout: [
-      'Real Estate',
-      'Luxury Homes',
+      'Luxury real estate listings',
+      'Home selling strategy',
+      'Berkshire Hathaway HomeServices',
+      'Las Vegas luxury homes',
+      'Nevada California Arizona relocation',
       '55+ Communities',
       'New Construction',
       'Investment Properties',
-      'Las Vegas Real Estate',
     ],
   };
 }
@@ -49,21 +64,16 @@ export function generateLocalBusinessSchema(): SchemaMarkup {
     '@context': 'https://schema.org',
     '@type': 'LocalBusiness',
     '@id': `${siteDetails.siteUrl}/#localbusiness`,
-    name: `${siteDetails.agent.name} - ${siteDetails.agent.brokerage}`,
-    image: `${siteDetails.siteUrl}${siteDetails.siteLogo}`,
+    name: `${siteDetails.agent.name} — ${siteDetails.agent.brokerage}`,
+    image: `${siteDetails.siteUrl}/images/luxury/hero-las-vegas-luxury.jpg`,
     url: siteDetails.siteUrl,
     telephone: siteDetails.contact.primaryPhone,
-    priceRange: '$$$',
-    address: {
-      '@type': 'PostalAddress',
-      addressLocality: siteDetails.contact.officeAddress.city,
-      addressRegion: siteDetails.contact.officeAddress.state,
-      addressCountry: 'US',
-    },
+    priceRange: '$$$$',
+    address: postalAddress(),
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 36.1699, // Las Vegas coordinates - update if needed
-      longitude: -115.1398,
+      latitude: 36.0145,
+      longitude: -115.1177,
     },
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',
@@ -78,6 +88,7 @@ export function generateLocalBusinessSchema(): SchemaMarkup {
       opens: '09:00',
       closes: '18:00',
     },
+    areaServed: siteDetails.agent.serviceAreas,
   };
 }
 
@@ -98,7 +109,7 @@ export function generateFAQSchema(faqs: Array<{ question: string; answer: string
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: faqs.map(faq => ({
+    mainEntity: faqs.map((faq) => ({
       '@type': 'Question',
       name: faq.question,
       acceptedAnswer: {

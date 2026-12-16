@@ -15,6 +15,7 @@ import CommunityFAQ from '@/components/communities/CommunityFAQ';
 import CommunityCTA from '@/components/communities/CommunityCTA';
 import Container from '@/components/Container';
 import RealScoutWidgetLazy from '@/components/RealScoutWidgetLazy';
+import HeroRealScoutBand from '@/components/HeroRealScoutBand';
 import CTASection from '@/components/CTASection';
 import SchemaMarkup from '@/components/SchemaMarkup';
 import {
@@ -116,6 +117,11 @@ export default async function CommunityPage({
         />
 
         <CommunityHero community={detailedCommunity} />
+        <HeroRealScoutBand
+          widgetId={`community-${slug}-hero-listings`}
+          title={`Search ${detailedCommunity.name} Listings`}
+          description="Live MLS homes for sale — updated daily with Berkshire Hathaway HomeServices search."
+        />
         <CommunityOverview community={detailedCommunity} />
         <CommunityListings community={detailedCommunity} />
         <CommunityAmenities community={detailedCommunity} />
@@ -180,6 +186,12 @@ export default async function CommunityPage({
           </p>
         </Container>
       </section>
+
+      <HeroRealScoutBand
+        widgetId={`community-${slug}-hero-listings`}
+        title={`Search ${community.name} Homes for Sale`}
+        description="Browse live MLS listings with Berkshire Hathaway HomeServices search."
+      />
 
       {/* Quick Stats */}
       <section className="bg-white border-b py-8">

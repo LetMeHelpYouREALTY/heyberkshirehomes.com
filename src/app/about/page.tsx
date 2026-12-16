@@ -1,14 +1,17 @@
 import Image from 'next/image';
-import Container from '@/components/Container';
 import Section from '@/components/Section';
 import CTASection from '@/components/CTASection';
+import PageHero from '@/components/PageHero';
+import HeroRealScoutBand from '@/components/HeroRealScoutBand';
+import ListingExpertAwardsStrip from '@/components/ListingExpertAwardsStrip';
+import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection';
 import { siteDetails } from '@/data/siteDetails';
 import SchemaMarkup from '@/components/SchemaMarkup';
 import { generateBreadcrumbSchema, generateOrganizationSchema } from '@/lib/schema';
 
 export const metadata = {
-  title: 'About Dr. Jan Duffy | Las Vegas Real Estate Expert | Berkshire Hathaway',
-  description: `Meet Dr. Jan Duffy, your Las Vegas real estate expert with ${siteDetails.agent.experience} of experience. ${siteDetails.agent.familiesServed} families served, ${siteDetails.agent.salesVolume} in sales.`,
+  title: `About Dr. Jan Duffy | ${siteDetails.agent.listingExpertTitle}`,
+  description: `Meet Dr. Jan Duffy — ${siteDetails.agent.listingAwards}. ${siteDetails.agent.experience}, ${siteDetails.agent.salesVolume} sold, Berkshire Hathaway HomeServices Nevada Properties.`,
 };
 
 export default function AboutPage() {
@@ -26,27 +29,27 @@ export default function AboutPage() {
         ]}
       />
 
-      {/* Hero */}
-      <section className="relative bg-gradient-to-br from-primary via-primary-accent to-secondary text-white py-20">
-        <Container>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 font-display">
-            About Dr. Jan Duffy
-          </h1>
-          <p className="text-xl text-white/90 max-w-3xl">
-            Your trusted Las Vegas real estate expert with{' '}
-            {siteDetails.agent.experience} of experience helping families find
-            their perfect homes.
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow={siteDetails.agent.brokerage}
+        title={`About ${siteDetails.agent.name}`}
+        subtitle={`${siteDetails.agent.listingExpertTitle}. ${siteDetails.agent.listingAwards}.`}
+        imageSrc="/images/luxury/luxury-estate-exterior.jpg"
+        imageAlt="Luxury estate exterior in Las Vegas Nevada"
+      />
+      <ListingExpertAwardsStrip />
+      <HeroRealScoutBand widgetId="about-hero-listings" />
 
       {/* Bio Section */}
-      <Section id="bio" title="Your Las Vegas Real Estate Expert" description="">
+      <Section
+        id="bio"
+        title="Listing Expertise Rooted in Las Vegas Luxury Data"
+        description="Seller awards, buyer advocacy, and BHHS network reach across Nevada, California, and Arizona"
+      >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
             <div className="relative aspect-square rounded-xl overflow-hidden shadow-xl">
               <Image
-                src="/images/dr-jan-duffy.jpg"
+                src="/images/dr-jan-duffy.png"
                 alt="Dr. Jan Duffy"
                 fill
                 className="object-cover"
@@ -68,11 +71,7 @@ export default function AboutPage() {
                 commitment to your success.
               </p>
               <p className="text-foreground-accent">
-                I specialize in luxury homes, 55+ active adult communities, new
-                construction, and investment properties. Whether you're buying
-                your first home, upgrading to a luxury estate, or building a
-                real estate portfolio, I bring the expertise and personalized
-                service you deserve.
+                {siteDetails.agent.listingAwards} — I design launch plans for luxury listings in Las Vegas, Henderson, and tri-state markets while still guiding buyers through Berkshire Hathaway HomeServices search tools, 55+ communities, new construction, and investment properties.
               </p>
               <p className="text-foreground-accent">
                 My philosophy is simple: {siteDetails.agent.tagline} I'm here
@@ -282,6 +281,8 @@ export default function AboutPage() {
           </div>
         </div>
       </Section>
+
+      <CalendlyBookingSection persona="all" pagePath="/about" />
 
       <CTASection
         title="Ready to Work Together?"

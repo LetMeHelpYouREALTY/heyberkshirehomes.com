@@ -1,8 +1,11 @@
 import { communities } from '@/data/communities';
 import { getAll55PlusCommunities } from '@/lib/communities';
 import CommunityCard from '@/components/CommunityCard';
-import Container from '@/components/Container';
 import Section from '@/components/Section';
+import PageHero from '@/components/PageHero';
+import HeroRealScoutBand from '@/components/HeroRealScoutBand';
+import ListingExpertAwardsStrip from '@/components/ListingExpertAwardsStrip';
+import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection';
 import { siteDetails } from '@/data/siteDetails';
 
 export const metadata = {
@@ -20,19 +23,15 @@ export default function CommunitiesPage() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="relative bg-gradient-to-br from-primary via-primary-accent to-secondary text-white py-20">
-        <Container>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 font-display">
-            Explore Las Vegas Communities
-          </h1>
-          <p className="text-xl text-white/90 max-w-3xl">
-            From luxury estates in Summerlin to neighborhoods
-            and active adult communities, discover the perfect Las Vegas
-            community for your lifestyle.
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="Find a home with a BHHS agent"
+        title="Las Vegas Luxury & Lifestyle Communities"
+        subtitle={`Search neighborhoods with ${siteDetails.agent.name} — ${siteDetails.agent.listingExpertTitle.toLowerCase()} serving Nevada, California, and Arizona buyers.`}
+        imageSrc="/images/luxury/bhhs-buyer-search.jpg"
+        imageAlt="Luxury home search in Las Vegas Nevada communities"
+      />
+      <ListingExpertAwardsStrip />
+      <HeroRealScoutBand widgetId="communities-hero-listings" />
 
       {/* Luxury Communities */}
       <Section
@@ -208,6 +207,8 @@ export default function CommunitiesPage() {
       </Section>
 
       {/* CTA */}
+      <CalendlyBookingSection persona="buyer" pagePath="/communities" />
+
       <Section id="cta" title="Can't Find What You're Looking For? Let's Discuss Your Needs" description="Every buyer has unique needs and preferences">
         <div className="text-center max-w-2xl mx-auto">
           <p className="text-lg text-foreground-accent mb-6">

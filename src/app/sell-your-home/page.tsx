@@ -1,14 +1,28 @@
 import CTASection from '@/components/CTASection';
-import Container from '@/components/Container';
 import Section from '@/components/Section';
+import PageHero from '@/components/PageHero';
+import HeroRealScoutBand from '@/components/HeroRealScoutBand';
+import ListingExpertAwardsStrip from '@/components/ListingExpertAwardsStrip';
+import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection';
 import { siteDetails } from '@/data/siteDetails';
 import SchemaMarkup from '@/components/SchemaMarkup';
-import { generateBreadcrumbSchema } from '@/lib/schema';
+import { generateBreadcrumbSchema, generateFAQSchema } from '@/lib/schema';
 
 export const metadata = {
-  title: 'Sell Your Home Las Vegas | Free CMA | Top Dollar | Dr. Jan Duffy',
-  description: 'Sell your Las Vegas home for top dollar. Free CMA, expert marketing, and proven results. Your home\'s worth more than online estimates.',
+  title: 'List Your Luxury Home | BHHS Listing Expert | Dr. Jan Duffy',
+  description: `${siteDetails.agent.listingAwards}. List your Las Vegas, Nevada, California, or Arizona home with Berkshire Hathaway HomeServices listing expert Dr. Jan Duffy.`,
 };
+
+const sellerFaqs = [
+  {
+    question: `Why is Dr. Jan Duffy called a Berkshire Hathaway HomeServices listing expert?`,
+    answer: `Dr. Jan Duffy has earned multiple Berkshire Hathaway HomeServices awards for home listing strategy. She builds subdivision-level pricing, staging, and launch plans for luxury sellers across Nevada, California, and Arizona markets.`,
+  },
+  {
+    question: 'How is a professional CMA different from an online estimate?',
+    answer: `A Comparative Market Analysis uses recent closed sales, active competition, and your home's upgrades—not an algorithm average. That's the foundation of Dr. Jan's listing strategy.`,
+  },
+];
 
 export default function SellYourHomePage() {
   const breadcrumbs = [
@@ -18,30 +32,36 @@ export default function SellYourHomePage() {
 
   return (
     <>
-      <SchemaMarkup schemas={[generateBreadcrumbSchema(breadcrumbs)]} />
+      <SchemaMarkup
+        schemas={[
+          generateBreadcrumbSchema(breadcrumbs),
+          generateFAQSchema(sellerFaqs),
+        ]}
+      />
 
-      {/* Hero */}
-      <section className="relative bg-gradient-to-br from-primary via-primary-accent to-secondary text-white py-20">
-        <Container>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 font-display">
-            Sell Your Home for Top Dollar
-          </h1>
-          <p className="text-xl text-white/90 max-w-3xl">
-            Your home's worth more than online estimates. Get a free CMA and
-            expert marketing plan to sell for maximum value.
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow={siteDetails.agent.listingExpertTitle}
+        title="List Your Luxury Home for Top Dollar"
+        subtitle={`${siteDetails.agent.listingAwards}. Subdivision-level pricing, staging, and BHHS marketing for Nevada, California, and Arizona sellers.`}
+        imageSrc="/images/luxury/listing-marketing-staging.jpg"
+        imageAlt="Luxury home interior staged for listing photography"
+      />
+      <ListingExpertAwardsStrip />
+      <HeroRealScoutBand
+        widgetId="sell-page-listings"
+        title="See What Buyers Are Comparing Against Your Home"
+        description="Review active luxury listings in your price range before we set your launch strategy."
+      />
 
       {/* Value Proposition */}
       <Section
         id="value"
-        title="Why Work With Dr. Jan Duffy to Sell Your Las Vegas Home"
-        description="Expert marketing, proven results, and personalized service to maximize your sale price"
+        title="Award-Winning Listing Strategy for Las Vegas & Tri-State Luxury Sellers"
+        description="Berkshire Hathaway HomeServices listing programs, comps, and launch timelines built for your neighborhood"
       >
         <div className="max-w-4xl mx-auto mb-8">
           <p className="text-foreground-accent mb-6 text-lg">
-            Selling your Las Vegas home is one of the most significant financial decisions you'll make. With {siteDetails.agent.experience} of experience and {siteDetails.agent.salesVolume} in sales volume, I bring proven strategies, expert marketing, and personalized service to help you sell for top dollar—not just quickly, but for maximum value.
+            Selling a luxury home is a financial decision and a brand launch. {siteDetails.agent.name} is recognized with {siteDetails.agent.listingAwards.toLowerCase()}, backed by {siteDetails.agent.experience} in the market and {siteDetails.agent.salesVolume} in career sales volume.
           </p>
           <p className="text-foreground-accent text-lg">
             Online home value estimates like Zillow's Zestimate are often inaccurate because they can't account for your home's unique features, recent upgrades, neighborhood nuances, or current market conditions. A professional Comparative Market Analysis (CMA) from an experienced Las Vegas real estate agent gives you the accurate valuation you need to price your home competitively and attract qualified buyers.
@@ -337,6 +357,8 @@ export default function SellYourHomePage() {
           </form>
         </div>
       </Section>
+
+      <CalendlyBookingSection persona="listing" pagePath="/sell-your-home" />
 
       <CTASection
         title="Ready to Sell Your Home?"

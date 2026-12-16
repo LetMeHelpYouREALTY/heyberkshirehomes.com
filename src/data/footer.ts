@@ -1,7 +1,7 @@
 import { siteDetails } from './siteDetails';
 
 export const footerDetails = {
-  subheading: `Your trusted Las Vegas real estate expert. ${siteDetails.agent.tagline}`,
+  subheading: `${siteDetails.agent.listingExpertTitle}. ${siteDetails.agent.listingAwards}. ${siteDetails.agent.tagline}`,
   quickLinks: [
     { text: 'Home', url: '/' },
     { text: 'About Dr. Jan', url: '/about' },

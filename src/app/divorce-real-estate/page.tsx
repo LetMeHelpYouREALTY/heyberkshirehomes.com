@@ -1,6 +1,10 @@
 import CTASection from '@/components/CTASection';
-import Container from '@/components/Container';
 import Section from '@/components/Section';
+import PageHero from '@/components/PageHero';
+import HeroRealScoutBand from '@/components/HeroRealScoutBand';
+import ListingExpertAwardsStrip from '@/components/ListingExpertAwardsStrip';
+import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection';
+import { marketingHeroImages } from '@/lib/marketing-heroes';
 import { siteDetails } from '@/data/siteDetails';
 import SchemaMarkup from '@/components/SchemaMarkup';
 import { generateBreadcrumbSchema } from '@/lib/schema';
@@ -20,18 +24,15 @@ export default function DivorceRealEstatePage() {
     <>
       <SchemaMarkup schemas={[generateBreadcrumbSchema(breadcrumbs)]} />
 
-      {/* Hero */}
-      <section className="relative bg-gradient-to-br from-primary via-primary-accent to-secondary text-white py-20">
-        <Container>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 font-display">
-            Divorce Real Estate Services
-          </h1>
-          <p className="text-xl text-white/90 max-w-3xl">
-            Sensitive, discreet guidance for real estate during divorce. Quick,
-            clean sales with complete confidentiality.
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="Confidential listing strategy"
+        title="Divorce Real Estate — Discreet Luxury Home Sales"
+        subtitle={`${siteDetails.agent.listingAwards}. Neutral, court-aware listing plans from ${siteDetails.agent.name} at Berkshire Hathaway HomeServices.`}
+        imageSrc={marketingHeroImages.listingStaging}
+        imageAlt="Professionally staged luxury home ready for listing"
+      />
+      <ListingExpertAwardsStrip />
+      <HeroRealScoutBand widgetId="divorce-hero-listings" />
 
       {/* Overview */}
       <Section
@@ -310,6 +311,8 @@ export default function DivorceRealEstatePage() {
           </p>
         </div>
       </Section>
+
+      <CalendlyBookingSection persona="listing" pagePath="/divorce-real-estate" />
 
       <CTASection
         title="Need Help with Divorce Real Estate?"

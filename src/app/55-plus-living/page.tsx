@@ -1,7 +1,10 @@
-import RealScoutWidgetLazy from '@/components/RealScoutWidgetLazy';
 import CTASection from '@/components/CTASection';
-import Container from '@/components/Container';
 import Section from '@/components/Section';
+import PageHero from '@/components/PageHero';
+import HeroRealScoutBand from '@/components/HeroRealScoutBand';
+import ListingExpertAwardsStrip from '@/components/ListingExpertAwardsStrip';
+import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection';
+import { marketingHeroImages } from '@/lib/marketing-heroes';
 import { getCommunitiesByCategory } from '@/data/communities';
 import { getAll55PlusCommunities } from '@/lib/communities';
 import CommunityCard from '@/components/CommunityCard';
@@ -26,19 +29,15 @@ export default function ActiveAdultPage() {
     <>
       <SchemaMarkup schemas={[generateBreadcrumbSchema(breadcrumbs)]} />
 
-      {/* Hero */}
-      <section className="relative bg-gradient-to-br from-primary via-primary-accent to-secondary text-white py-20">
-        <Container>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 font-display">
-            55+ Active Adult Communities Las Vegas
-          </h1>
-          <p className="text-xl text-white/90 max-w-3xl">
-            Discover resort-style living in Las Vegas's premier 55+ communities.
-            Golf courses, fitness centers, social clubs, and an active lifestyle
-            await.
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="BHHS active adult living"
+        title="55+ Luxury Communities in Las Vegas"
+        subtitle={`Find resort-style homes with a Berkshire Hathaway HomeServices agent — buyer consults with ${siteDetails.agent.name}, ${siteDetails.agent.listingExpertTitle.toLowerCase()}.`}
+        imageSrc={marketingHeroImages.luxuryEstate}
+        imageAlt="Active adult luxury community home in Las Vegas"
+      />
+      <ListingExpertAwardsStrip />
+      <HeroRealScoutBand widgetId="55plus-hero-listings" />
 
       {/* Overview */}
       <Section
@@ -219,17 +218,7 @@ export default function ActiveAdultPage() {
         </div>
       </Section>
 
-      {/* RealScout Widget */}
-      <Section
-        id="search"
-        title="Search 55+ Homes"
-        description="Browse active listings in 55+ communities"
-        className="bg-warm-gray"
-      >
-        <RealScoutWidgetLazy
-          className="min-h-[600px]"
-        />
-      </Section>
+      <CalendlyBookingSection persona="buyer" pagePath="/55-plus-living" />
 
       <CTASection
         title="Ready to Explore 55+ Living?"
