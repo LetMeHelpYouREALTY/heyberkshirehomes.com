@@ -48,7 +48,7 @@ export async function generateMetadata({
   if (detailedCommunity) {
     const path = `/communities/${slug}`;
     const title = `${detailedCommunity.name} Homes for Sale | 55+ Las Vegas`;
-  const description = `Search ${detailedCommunity.name} homes in ${detailedCommunity.location}. ${detailedCommunity.homeCount} homes from ${detailedCommunity.priceRange}. ${siteDetails.agent.listingExpertTitle}.`;
+    const description = `Search ${detailedCommunity.name} homes in ${detailedCommunity.location}. ${detailedCommunity.homeCount} homes from ${detailedCommunity.priceRange}. ${siteDetails.agent.listingExpertTitle}.`;
     return buildPageMetadata({ path, title, description });
   }
 
