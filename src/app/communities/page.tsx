@@ -6,14 +6,20 @@ import PageHero from '@/components/PageHero';
 import HeroRealScoutBand from '@/components/HeroRealScoutBand';
 import ListingExpertAwardsStrip from '@/components/ListingExpertAwardsStrip';
 import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection';
+import SchemaMarkup from '@/components/SchemaMarkup';
+import MarketingPageSeoTail from '@/components/MarketingPageSeoTail';
 import { siteDetails } from '@/data/siteDetails';
+import { metadataForPath, seoEntryForPath } from '@/lib/page-seo-config';
+import { buildStandardPageSchemas } from '@/lib/schema';
 
-export const metadata = {
-  title: 'Las Vegas Communities | Explore Neighborhoods | Dr. Jan Duffy',
-  description: 'Explore Las Vegas communities from luxury Summerlin estates to neighborhoods and 55+ active adult communities.',
-};
+export const metadata = metadataForPath('/communities');
 
 export default function CommunitiesPage() {
+  const seo = seoEntryForPath('/communities');
+  const breadcrumbs = [
+    { name: 'Home', url: siteDetails.siteUrl },
+    { name: 'Communities', url: `${siteDetails.siteUrl}/communities` },
+  ];
   const luxuryCommunities = communities.filter((c) => c.category === 'luxury');
   const familyCommunities = communities.filter((c) => c.category === 'family');
   const activeAdultCommunities = communities.filter(
@@ -23,6 +29,15 @@ export default function CommunitiesPage() {
 
   return (
     <>
+      <SchemaMarkup
+        schemas={buildStandardPageSchemas({
+          path: seo.path,
+          pageName: seo.pageName,
+          pageDescription: seo.description,
+          breadcrumbs,
+        })}
+      />
+
       <PageHero
         eyebrow="Find a home with a BHHS agent"
         title="Las Vegas Luxury & Lifestyle Communities"
@@ -228,6 +243,8 @@ export default function CommunitiesPage() {
           </p>
         </div>
       </Section>
+
+      <MarketingPageSeoTail path="/communities" />
     </>
   );
 }

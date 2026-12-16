@@ -92,6 +92,69 @@ export function generateLocalBusinessSchema(): SchemaMarkup {
   };
 }
 
+export function generateWebSiteSchema(): SchemaMarkup {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': `${siteDetails.siteUrl}/#website`,
+    name: siteDetails.siteName,
+    url: siteDetails.siteUrl,
+    description: siteDetails.metadata.description,
+    publisher: { '@id': `${siteDetails.siteUrl}/#organization` },
+    inLanguage: siteDetails.locale,
+  };
+}
+
+export function generateWebPageSchema(input: {
+  path: string;
+  name: string;
+  description: string;
+}): SchemaMarkup {
+  const pageUrl = `${siteDetails.siteUrl}${input.path}`;
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': `${pageUrl}#webpage`,
+    name: input.name,
+    description: input.description,
+    url: pageUrl,
+    isPartOf: { '@id': `${siteDetails.siteUrl}/#website` },
+    about: { '@id': `${siteDetails.siteUrl}/#organization` },
+    primaryImageOfPage: `${siteDetails.siteUrl}/images/luxury/hero-las-vegas-luxury.jpg`,
+  };
+}
+
+export type StandardPageSchemaInput = {
+  path: string;
+  pageName: string;
+  pageDescription: string;
+  breadcrumbs?: Array<{ name: string; url: string }>;
+  faqs?: Array<{ question: string; answer: string }>;
+};
+
+/** Full entity + page graph for interior routes (SEO / AEO / local GEO). */
+export function buildStandardPageSchemas(input: StandardPageSchemaInput): SchemaMarkup[] {
+  const schemas: SchemaMarkup[] = [
+    generateWebSiteSchema(),
+    generateOrganizationSchema(),
+    generateLocalBusinessSchema(),
+    generateWebPageSchema({
+      path: input.path,
+      name: input.pageName,
+      description: input.pageDescription,
+    }),
+  ];
+
+  if (input.breadcrumbs?.length) {
+    schemas.push(generateBreadcrumbSchema(input.breadcrumbs));
+  }
+  if (input.faqs?.length) {
+    schemas.push(generateFAQSchema(input.faqs));
+  }
+
+  return schemas;
+}
+
 export function generateBreadcrumbSchema(items: Array<{ name: string; url: string }>): SchemaMarkup {
   return {
     '@context': 'https://schema.org',

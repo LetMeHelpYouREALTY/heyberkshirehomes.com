@@ -18,24 +18,12 @@ import FAQSection from '@/components/sections/FAQSection';
 import Section from '@/components/Section';
 import Container from '@/components/Container';
 import SchemaMarkup from '@/components/SchemaMarkup';
-import {
-  generateOrganizationSchema,
-  generateLocalBusinessSchema,
-} from '@/lib/schema';
-import {
-  buildOpenGraph,
-  buildTwitter,
-  SITE_DESCRIPTION,
-  SITE_TITLE,
-} from '@/lib/site-metadata';
+import MarketingPageSeoTail from '@/components/MarketingPageSeoTail';
+import { buildStandardPageSchemas } from '@/lib/schema';
+import { metadataForPath, seoEntryForPath } from '@/lib/page-seo-config';
 import { siteDetails } from '@/data/siteDetails';
 
-export const metadata = {
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
-  openGraph: buildOpenGraph(),
-  twitter: buildTwitter(),
-};
+export const metadata = metadataForPath('/');
 
 const marketStats = [
   { value: '$494K', label: 'Median Price', sub: 'Record High — June 2026' },
@@ -79,10 +67,16 @@ const testimonials = [
 ];
 
 export default function HomePage() {
+  const seo = seoEntryForPath('/');
+
   return (
     <>
       <SchemaMarkup
-        schemas={[generateOrganizationSchema(), generateLocalBusinessSchema()]}
+        schemas={buildStandardPageSchemas({
+          path: seo.path,
+          pageName: seo.pageName,
+          pageDescription: seo.description,
+        })}
       />
       
       {/* 1. Hero - Service-focused CTAs (no stats) - H1 is in Hero component */}
@@ -130,6 +124,7 @@ export default function HomePage() {
         title="Las Vegas Real Estate Market Overview"
         description="Understanding the dynamic Las Vegas housing market"
         className="bg-white"
+        aeoSnippet={`${siteDetails.agent.name} is the ${siteDetails.agent.listingExpertTitle} for ${siteDetails.contact.serviceAreaLabel} and tri-state luxury buyers and sellers.`}
       >
         <div className="max-w-4xl mx-auto prose prose-lg">
           <p className="text-slate mb-6">
@@ -320,6 +315,8 @@ export default function HomePage() {
           href: 'https://calendly.com/drjanduffy/listing-consultation',
         }}
       />
+
+      <MarketingPageSeoTail path="/" />
     </>
   );
 }

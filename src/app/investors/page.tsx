@@ -7,14 +7,14 @@ import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection
 import { marketingHeroImages } from '@/lib/marketing-heroes';
 import { siteDetails } from '@/data/siteDetails';
 import SchemaMarkup from '@/components/SchemaMarkup';
-import { generateBreadcrumbSchema } from '@/lib/schema';
+import MarketingPageSeoTail from '@/components/MarketingPageSeoTail';
+import { metadataForPath, seoEntryForPath } from '@/lib/page-seo-config';
+import { buildStandardPageSchemas } from '@/lib/schema';
 
-export const metadata = {
-  title: 'Las Vegas Investment Properties | ROI & Cash Flow Analysis | Dr. Jan Duffy',
-  description: 'Las Vegas real estate investment opportunities. ROI analysis, cap rates, cash flow projections, and market data for investors.',
-};
+export const metadata = metadataForPath('/investors');
 
 export default function InvestorsPage() {
+  const seo = seoEntryForPath('/investors');
   const breadcrumbs = [
     { name: 'Home', url: siteDetails.siteUrl },
     { name: 'Investors', url: `${siteDetails.siteUrl}/investors` },
@@ -22,7 +22,14 @@ export default function InvestorsPage() {
 
   return (
     <>
-      <SchemaMarkup schemas={[generateBreadcrumbSchema(breadcrumbs)]} />
+      <SchemaMarkup
+        schemas={buildStandardPageSchemas({
+          path: seo.path,
+          pageName: seo.pageName,
+          pageDescription: seo.description,
+          breadcrumbs,
+        })}
+      />
 
       <PageHero
         eyebrow="BHHS luxury markets"
@@ -266,6 +273,8 @@ export default function InvestorsPage() {
         title="Ready to Build Your Investment Portfolio?"
         description="Let's discuss your investment goals and find properties that match your strategy. Data-driven analysis and expert guidance."
       />
+
+      <MarketingPageSeoTail path="/investors" />
     </>
   );
 }

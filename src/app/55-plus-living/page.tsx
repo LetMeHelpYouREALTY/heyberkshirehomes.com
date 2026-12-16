@@ -10,16 +10,16 @@ import { getAll55PlusCommunities } from '@/lib/communities';
 import CommunityCard from '@/components/CommunityCard';
 import { siteDetails } from '@/data/siteDetails';
 import SchemaMarkup from '@/components/SchemaMarkup';
-import { generateBreadcrumbSchema } from '@/lib/schema';
+import MarketingPageSeoTail from '@/components/MarketingPageSeoTail';
+import { metadataForPath, seoEntryForPath } from '@/lib/page-seo-config';
+import { buildStandardPageSchemas } from '@/lib/schema';
 
-export const metadata = {
-  title: '55+ Communities Las Vegas | Active Adult Living | Dr. Jan Duffy',
-  description: 'Discover 55+ active adult communities in Las Vegas. Resort-style amenities, golf courses, and vibrant social scenes. Sun City, Del Webb, and more.',
-};
+export const metadata = metadataForPath('/55-plus-living');
 
 const activeAdultCommunities = getCommunitiesByCategory('55plus');
 
 export default function ActiveAdultPage() {
+  const seo = seoEntryForPath('/55-plus-living');
   const breadcrumbs = [
     { name: 'Home', url: siteDetails.siteUrl },
     { name: '55+ Living', url: `${siteDetails.siteUrl}/55-plus-living` },
@@ -27,7 +27,14 @@ export default function ActiveAdultPage() {
 
   return (
     <>
-      <SchemaMarkup schemas={[generateBreadcrumbSchema(breadcrumbs)]} />
+      <SchemaMarkup
+        schemas={buildStandardPageSchemas({
+          path: seo.path,
+          pageName: seo.pageName,
+          pageDescription: seo.description,
+          breadcrumbs,
+        })}
+      />
 
       <PageHero
         eyebrow="BHHS active adult living"
@@ -224,6 +231,8 @@ export default function ActiveAdultPage() {
         title="Ready to Explore 55+ Living?"
         description="Let's find your perfect active adult community. Warm, helpful guidance every step of the way."
       />
+
+      <MarketingPageSeoTail path="/55-plus-living" />
     </>
   );
 }

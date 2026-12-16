@@ -8,16 +8,16 @@ import Link from 'next/link';
 import { getCommunitiesByCategory } from '@/data/communities';
 import { siteDetails } from '@/data/siteDetails';
 import SchemaMarkup from '@/components/SchemaMarkup';
-import { generateBreadcrumbSchema } from '@/lib/schema';
+import MarketingPageSeoTail from '@/components/MarketingPageSeoTail';
+import { metadataForPath, seoEntryForPath } from '@/lib/page-seo-config';
+import { buildStandardPageSchemas } from '@/lib/schema';
 
-export const metadata = {
-  title: 'Luxury Homes NV · CA · AZ | BHHS Listing Expert | Dr. Jan Duffy',
-  description: `Search luxury homes from $800K+ with ${siteDetails.agent.listingExpertTitle}. ${siteDetails.agent.listingAwards}. The Ridges, Summerlin, Henderson, and tri-state BHHS inventory.`,
-};
+export const metadata = metadataForPath('/luxury-homes');
 
 const luxuryCommunities = getCommunitiesByCategory('luxury');
 
 export default function LuxuryHomesPage() {
+  const seo = seoEntryForPath('/luxury-homes');
   const breadcrumbs = [
     { name: 'Home', url: siteDetails.siteUrl },
     { name: 'Luxury Homes', url: `${siteDetails.siteUrl}/luxury-homes` },
@@ -25,7 +25,14 @@ export default function LuxuryHomesPage() {
 
   return (
     <>
-      <SchemaMarkup schemas={[generateBreadcrumbSchema(breadcrumbs)]} />
+      <SchemaMarkup
+        schemas={buildStandardPageSchemas({
+          path: seo.path,
+          pageName: seo.pageName,
+          pageDescription: seo.description,
+          breadcrumbs,
+        })}
+      />
 
       <PageHero
         eyebrow="Berkshire Hathaway HomeServices luxury"
@@ -197,6 +204,8 @@ export default function LuxuryHomesPage() {
         title="Ready to Explore Luxury Homes?"
         description="Let's discuss your luxury real estate goals. Discretion and expertise guaranteed."
       />
+
+      <MarketingPageSeoTail path="/luxury-homes" />
     </>
   );
 }

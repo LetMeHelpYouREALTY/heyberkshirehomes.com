@@ -7,14 +7,14 @@ import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection
 import { marketingHeroImages } from '@/lib/marketing-heroes';
 import { siteDetails } from '@/data/siteDetails';
 import SchemaMarkup from '@/components/SchemaMarkup';
-import { generateBreadcrumbSchema } from '@/lib/schema';
+import MarketingPageSeoTail from '@/components/MarketingPageSeoTail';
+import { metadataForPath, seoEntryForPath } from '@/lib/page-seo-config';
+import { buildStandardPageSchemas } from '@/lib/schema';
 
-export const metadata = {
-  title: 'Probate Real Estate Las Vegas | Estate Sales | Dr. Jan Duffy',
-  description: `Expert guidance for probate real estate in Las Vegas. Helpful, patient service for estate sales and property transfers. Call ${siteDetails.contact.primaryPhone}.`,
-};
+export const metadata = metadataForPath('/probate-real-estate');
 
 export default function ProbateRealEstatePage() {
+  const seo = seoEntryForPath('/probate-real-estate');
   const breadcrumbs = [
     { name: 'Home', url: siteDetails.siteUrl },
     { name: 'Probate Real Estate', url: `${siteDetails.siteUrl}/probate-real-estate` },
@@ -22,7 +22,14 @@ export default function ProbateRealEstatePage() {
 
   return (
     <>
-      <SchemaMarkup schemas={[generateBreadcrumbSchema(breadcrumbs)]} />
+      <SchemaMarkup
+        schemas={buildStandardPageSchemas({
+          path: seo.path,
+          pageName: seo.pageName,
+          pageDescription: seo.description,
+          breadcrumbs,
+        })}
+      />
 
       <PageHero
         eyebrow="Estate listing expert"
@@ -362,6 +369,8 @@ export default function ProbateRealEstatePage() {
         title="Need Help with Probate Real Estate?"
         description="Let's discuss your situation. Patient, helpful guidance every step of the way."
       />
+
+      <MarketingPageSeoTail path="/probate-real-estate" />
     </>
   );
 }

@@ -7,14 +7,14 @@ import ListingExpertAwardsStrip from '@/components/ListingExpertAwardsStrip';
 import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection';
 import { siteDetails } from '@/data/siteDetails';
 import SchemaMarkup from '@/components/SchemaMarkup';
-import { generateBreadcrumbSchema, generateOrganizationSchema } from '@/lib/schema';
+import MarketingPageSeoTail from '@/components/MarketingPageSeoTail';
+import { metadataForPath, seoEntryForPath } from '@/lib/page-seo-config';
+import { buildStandardPageSchemas } from '@/lib/schema';
 
-export const metadata = {
-  title: `About Dr. Jan Duffy | ${siteDetails.agent.listingExpertTitle}`,
-  description: `Meet Dr. Jan Duffy — ${siteDetails.agent.listingAwards}. ${siteDetails.agent.experience}, ${siteDetails.agent.salesVolume} sold, Berkshire Hathaway HomeServices Nevada Properties.`,
-};
+export const metadata = metadataForPath('/about');
 
 export default function AboutPage() {
+  const seo = seoEntryForPath('/about');
   const breadcrumbs = [
     { name: 'Home', url: siteDetails.siteUrl },
     { name: 'About', url: `${siteDetails.siteUrl}/about` },
@@ -23,10 +23,12 @@ export default function AboutPage() {
   return (
     <>
       <SchemaMarkup
-        schemas={[
-          generateBreadcrumbSchema(breadcrumbs),
-          generateOrganizationSchema(),
-        ]}
+        schemas={buildStandardPageSchemas({
+          path: seo.path,
+          pageName: seo.pageName,
+          pageDescription: seo.description,
+          breadcrumbs,
+        })}
       />
 
       <PageHero
@@ -44,6 +46,7 @@ export default function AboutPage() {
         id="bio"
         title="Listing Expertise Rooted in Las Vegas Luxury Data"
         description="Seller awards, buyer advocacy, and BHHS network reach across Nevada, California, and Arizona"
+        aeoSnippet={`${siteDetails.agent.listingAwards}. Office: ${siteDetails.contact.officeAddress.city}, ${siteDetails.contact.officeAddress.state}.`}
       >
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div>
@@ -288,6 +291,8 @@ export default function AboutPage() {
         title="Ready to Work Together?"
         description={`Let's discuss your real estate goals. ${siteDetails.agent.tagline}`}
       />
+
+      <MarketingPageSeoTail path="/about" />
     </>
   );
 }

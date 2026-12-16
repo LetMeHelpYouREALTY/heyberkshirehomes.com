@@ -57,6 +57,9 @@ export function buildTwitter(
   };
 }
 
+const googleSiteVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || '';
+
 export const rootSiteMetadata: Metadata = {
   metadataBase: new URL(siteDetails.siteUrl),
   title: {
@@ -64,6 +67,16 @@ export const rootSiteMetadata: Metadata = {
     template: `%s | ${siteDetails.siteName}`,
   },
   description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: siteDetails.siteUrl,
+  },
+  ...(googleSiteVerification
+    ? {
+        verification: {
+          google: googleSiteVerification,
+        },
+      }
+    : {}),
   keywords: [
     'Berkshire Hathaway HomeServices',
     'BHHS listing expert',

@@ -6,12 +6,11 @@ import ListingExpertAwardsStrip from '@/components/ListingExpertAwardsStrip';
 import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection';
 import { siteDetails } from '@/data/siteDetails';
 import SchemaMarkup from '@/components/SchemaMarkup';
-import { generateBreadcrumbSchema, generateFAQSchema } from '@/lib/schema';
+import MarketingPageSeoTail from '@/components/MarketingPageSeoTail';
+import { metadataForPath, seoEntryForPath } from '@/lib/page-seo-config';
+import { buildStandardPageSchemas } from '@/lib/schema';
 
-export const metadata = {
-  title: 'List Your Luxury Home | BHHS Listing Expert | Dr. Jan Duffy',
-  description: `${siteDetails.agent.listingAwards}. List your Las Vegas, Nevada, California, or Arizona home with Berkshire Hathaway HomeServices listing expert Dr. Jan Duffy.`,
-};
+export const metadata = metadataForPath('/sell-your-home');
 
 const sellerFaqs = [
   {
@@ -25,6 +24,7 @@ const sellerFaqs = [
 ];
 
 export default function SellYourHomePage() {
+  const seo = seoEntryForPath('/sell-your-home');
   const breadcrumbs = [
     { name: 'Home', url: siteDetails.siteUrl },
     { name: 'Sell Your Home', url: `${siteDetails.siteUrl}/sell-your-home` },
@@ -33,10 +33,13 @@ export default function SellYourHomePage() {
   return (
     <>
       <SchemaMarkup
-        schemas={[
-          generateBreadcrumbSchema(breadcrumbs),
-          generateFAQSchema(sellerFaqs),
-        ]}
+        schemas={buildStandardPageSchemas({
+          path: seo.path,
+          pageName: seo.pageName,
+          pageDescription: seo.description,
+          breadcrumbs,
+          faqs: sellerFaqs,
+        })}
       />
 
       <PageHero
@@ -382,6 +385,8 @@ export default function SellYourHomePage() {
         title="Ready to Sell Your Home?"
         description="Let's discuss your goals and create a plan to sell for top dollar. Free CMA and expert guidance."
       />
+
+      <MarketingPageSeoTail path="/sell-your-home" />
     </>
   );
 }

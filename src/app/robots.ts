@@ -1,11 +1,8 @@
 import type { MetadataRoute } from 'next';
-import { headers } from 'next/headers';
+import { siteDetails } from '@/data/siteDetails';
 
-export default async function robots(): Promise<MetadataRoute.Robots> {
-  const headersList = await headers();
-  const host = headersList.get('x-forwarded-host') || headersList.get('host') || 'localhost';
-  const baseUrl = `https://${host.split(':')[0]}`;
-
+/** Production sitemap URL for Google Search Console (always canonical domain). */
+export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
       // Default: allow all crawlers
@@ -63,7 +60,36 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
         userAgent: 'Meta-ExternalAgent',
         allow: '/',
       },
+      {
+        userAgent: 'meta-externalfetcher',
+        allow: '/',
+      },
+      {
+        userAgent: 'Claude-User',
+        allow: '/',
+      },
+      {
+        userAgent: 'Claude-SearchBot',
+        allow: '/',
+      },
+      {
+        userAgent: 'anthropic-ai',
+        allow: '/',
+      },
+      {
+        userAgent: 'Amazonbot',
+        allow: '/',
+      },
+      {
+        userAgent: 'YouBot',
+        allow: '/',
+      },
+      {
+        userAgent: 'Diffbot',
+        allow: '/',
+      },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: `${siteDetails.siteUrl}/sitemap.xml`,
+    host: siteDetails.siteUrl.replace(/^https?:\/\//, ''),
   };
 }

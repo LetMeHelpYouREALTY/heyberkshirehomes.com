@@ -4,16 +4,22 @@ import {
   FEATURED_LISTING,
   FeaturedListingPageBody,
   featuredListingJsonLd,
+  FEATURED_LISTING_PATH,
 } from "@/components/sections/FeaturedListing";
+import MarketingPageSeoTail from "@/components/MarketingPageSeoTail";
+import { buildPageMetadata } from "@/lib/page-metadata";
 
 const l = FEATURED_LISTING;
 const title = `${l.address}, ${l.city} ${l.zip} | ${l.price} | Pool, No HOA, Owned Solar`;
 const description = `${l.beds} bed, ${l.baths} bath, ${l.sqft} sq ft two-story home in ${l.city} ${l.zip} with a private pool, no HOA dues, and owned solar. Listed at ${l.price}. MLS #${l.mlsNumber}.`;
 
 export const metadata: Metadata = {
+  ...buildPageMetadata({
+    path: FEATURED_LISTING_PATH,
+    title,
+    description,
+  }),
   title: { absolute: title },
-  description,
-  alternates: { canonical: l.canonicalUrl },
   openGraph: {
     title,
     description,
@@ -42,6 +48,7 @@ export default function FeaturedListingPage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       <FeaturedListingPageBody phone="(702) 842-1192" phoneHref="tel:+17028421192" siteHost="heyberkshirehomes.com" />
+      <MarketingPageSeoTail path={FEATURED_LISTING_PATH} />
     </>
   );
 }

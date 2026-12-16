@@ -7,12 +7,11 @@ import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection
 import { marketingHeroImages } from '@/lib/marketing-heroes';
 import { siteDetails } from '@/data/siteDetails';
 import SchemaMarkup from '@/components/SchemaMarkup';
-import { generateBreadcrumbSchema } from '@/lib/schema';
+import MarketingPageSeoTail from '@/components/MarketingPageSeoTail';
+import { metadataForPath, seoEntryForPath } from '@/lib/page-seo-config';
+import { buildStandardPageSchemas } from '@/lib/schema';
 
-export const metadata = {
-  title: 'New Construction Homes Las Vegas | Builder Communities | Dr. Jan Duffy',
-  description: 'Find new construction homes in Las Vegas from top builders. Century Communities, KB Home, Lennar, Pulte, Toll Brothers. Current incentives and warranties.',
-};
+export const metadata = metadataForPath('/new-construction');
 
 const builders = [
   { name: 'Century Communities', description: 'Modern designs and energy-efficient homes' },
@@ -23,6 +22,7 @@ const builders = [
 ];
 
 export default function NewConstructionPage() {
+  const seo = seoEntryForPath('/new-construction');
   const breadcrumbs = [
     { name: 'Home', url: siteDetails.siteUrl },
     { name: 'New Construction', url: `${siteDetails.siteUrl}/new-construction` },
@@ -30,7 +30,14 @@ export default function NewConstructionPage() {
 
   return (
     <>
-      <SchemaMarkup schemas={[generateBreadcrumbSchema(breadcrumbs)]} />
+      <SchemaMarkup
+        schemas={buildStandardPageSchemas({
+          path: seo.path,
+          pageName: seo.pageName,
+          pageDescription: seo.description,
+          breadcrumbs,
+        })}
+      />
 
       <PageHero
         eyebrow="BHHS new construction"
@@ -263,6 +270,8 @@ export default function NewConstructionPage() {
         title="Ready to Explore New Construction?"
         description="Let's find your perfect new home. I'll help you navigate builder incentives and find the best value."
       />
+
+      <MarketingPageSeoTail path="/new-construction" />
     </>
   );
 }

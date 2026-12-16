@@ -7,14 +7,14 @@ import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection
 import { marketingHeroImages } from '@/lib/marketing-heroes';
 import { siteDetails } from '@/data/siteDetails';
 import SchemaMarkup from '@/components/SchemaMarkup';
-import { generateBreadcrumbSchema } from '@/lib/schema';
+import MarketingPageSeoTail from '@/components/MarketingPageSeoTail';
+import { metadataForPath, seoEntryForPath } from '@/lib/page-seo-config';
+import { buildStandardPageSchemas } from '@/lib/schema';
 
-export const metadata = {
-  title: 'Divorce Real Estate Las Vegas | Sensitive & Discreet | Dr. Jan Duffy',
-  description: 'Expert guidance for real estate during divorce. Sensitive, discreet service for quick, clean property sales. Las Vegas divorce real estate specialist.',
-};
+export const metadata = metadataForPath('/divorce-real-estate');
 
 export default function DivorceRealEstatePage() {
+  const seo = seoEntryForPath('/divorce-real-estate');
   const breadcrumbs = [
     { name: 'Home', url: siteDetails.siteUrl },
     { name: 'Divorce Real Estate', url: `${siteDetails.siteUrl}/divorce-real-estate` },
@@ -22,7 +22,14 @@ export default function DivorceRealEstatePage() {
 
   return (
     <>
-      <SchemaMarkup schemas={[generateBreadcrumbSchema(breadcrumbs)]} />
+      <SchemaMarkup
+        schemas={buildStandardPageSchemas({
+          path: seo.path,
+          pageName: seo.pageName,
+          pageDescription: seo.description,
+          breadcrumbs,
+        })}
+      />
 
       <PageHero
         eyebrow="Confidential listing strategy"
@@ -318,6 +325,8 @@ export default function DivorceRealEstatePage() {
         title="Need Help with Divorce Real Estate?"
         description="Let's discuss your situation in complete confidence. Sensitive, discreet, and efficient service."
       />
+
+      <MarketingPageSeoTail path="/divorce-real-estate" />
     </>
   );
 }
