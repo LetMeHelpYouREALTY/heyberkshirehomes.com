@@ -1,4 +1,8 @@
 import Hero from '@/components/Hero';
+import ListingExpertAwardsStrip from '@/components/ListingExpertAwardsStrip';
+import HeroRealScoutBand from '@/components/HeroRealScoutBand';
+import BhhsMarketsSection from '@/components/BhhsMarketsSection';
+import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection';
 import FeaturedListing from '@/components/sections/FeaturedListing';
 import ServicesSection from '@/components/ServicesSection';
 import CommunitiesSection from '@/components/CommunitiesSection';
@@ -14,24 +18,12 @@ import FAQSection from '@/components/sections/FAQSection';
 import Section from '@/components/Section';
 import Container from '@/components/Container';
 import SchemaMarkup from '@/components/SchemaMarkup';
-import {
-  generateOrganizationSchema,
-  generateLocalBusinessSchema,
-} from '@/lib/schema';
-import {
-  buildOpenGraph,
-  buildTwitter,
-  SITE_DESCRIPTION,
-  SITE_TITLE,
-} from '@/lib/site-metadata';
+import MarketingPageSeoTail from '@/components/MarketingPageSeoTail';
+import { buildStandardPageSchemas } from '@/lib/schema';
+import { metadataForPath, seoEntryForPath } from '@/lib/page-seo-config';
 import { siteDetails } from '@/data/siteDetails';
 
-export const metadata = {
-  title: SITE_TITLE,
-  description: SITE_DESCRIPTION,
-  openGraph: buildOpenGraph(),
-  twitter: buildTwitter(),
-};
+export const metadata = metadataForPath('/');
 
 const marketStats = [
   { value: '$494K', label: 'Median Price', sub: 'Record High — June 2026' },
@@ -75,14 +67,22 @@ const testimonials = [
 ];
 
 export default function HomePage() {
+  const seo = seoEntryForPath('/');
+
   return (
     <>
       <SchemaMarkup
-        schemas={[generateOrganizationSchema(), generateLocalBusinessSchema()]}
+        schemas={buildStandardPageSchemas({
+          path: seo.path,
+          pageName: seo.pageName,
+          pageDescription: seo.description,
+        })}
       />
       
       {/* 1. Hero - Service-focused CTAs (no stats) - H1 is in Hero component */}
       <Hero />
+      <ListingExpertAwardsStrip />
+      <HeroRealScoutBand widgetId="homepage-hero-listings" />
       <FeaturedListing
         phone="(702) 842-1192"
         phoneHref="tel:+17028421192"
@@ -115,6 +115,7 @@ export default function HomePage() {
       </section>
 
       {/* 2. Services Section - Expanded with benefits - H2 in Section component */}
+      <BhhsMarketsSection />
       <ServicesSection />
 
       {/* 3. Las Vegas Real Estate Market Overview - New H2 section */}
@@ -123,6 +124,7 @@ export default function HomePage() {
         title="Las Vegas Real Estate Market Overview"
         description="Understanding the dynamic Las Vegas housing market"
         className="bg-white"
+        aeoSnippet={`${siteDetails.agent.name} is the ${siteDetails.agent.listingExpertTitle} for ${siteDetails.contact.serviceAreaLabel} and tri-state luxury buyers and sellers.`}
       >
         <div className="max-w-4xl mx-auto prose prose-lg">
           <p className="text-slate mb-6">
@@ -220,16 +222,6 @@ export default function HomePage() {
         </Container>
       </section>
 
-      {/* Featured MLS Listings */}
-      <Section
-        id="featured-listings"
-        title="Featured Las Vegas Homes for Sale"
-        description="Browse active MLS listings updated daily across Las Vegas, Henderson, and Summerlin."
-        className="bg-white"
-      >
-        <RealScoutWidgetLazy widgetId="homepage-featured-listings" className="min-h-[600px]" />
-      </Section>
-
       {/* 6. About Dr. Jan - Brief with credentials as proof - H2 in Section component */}
       <AboutSection />
 
@@ -276,9 +268,9 @@ export default function HomePage() {
             </p>
           </div>
           <div className="bg-cream rounded-xl p-6">
-            <h3 className="text-xl font-bold text-primary mb-3 font-display">Berkshire Hathaway HomeServices Network</h3>
+            <h3 className="text-xl font-bold text-primary mb-3 font-display">{siteDetails.agent.listingExpertTitle}</h3>
             <p className="text-slate text-sm">
-              As part of the prestigious Berkshire Hathaway HomeServices network, Dr. Jan has access to extensive resources, marketing tools, and a network of professionals to support your real estate transaction.
+              {siteDetails.agent.listingAwards}. Sellers get data-backed pricing and launch plans; buyers search Nevada, California, and Arizona luxury inventory through the BHHS network.
             </p>
           </div>
           <div className="bg-cream rounded-xl p-6">
@@ -312,8 +304,19 @@ export default function HomePage() {
 
       <FAQSection />
 
+      <CalendlyBookingSection persona="all" pagePath="/" />
+
       {/* 9. Contact CTA */}
-      <CTASection />
+      <CTASection
+        title="List or Search Luxury Homes with a BHHS Listing Expert"
+        description={`${siteDetails.agent.listingAwards}. Call ${siteDetails.contact.primaryPhone} or book online.`}
+        secondaryAction={{
+          text: 'Listing consultation',
+          href: 'https://calendly.com/drjanduffy/listing-consultation',
+        }}
+      />
+
+      <MarketingPageSeoTail path="/" />
     </>
   );
 }

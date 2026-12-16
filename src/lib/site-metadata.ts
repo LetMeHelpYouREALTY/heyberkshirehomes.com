@@ -2,11 +2,10 @@ import type { Metadata } from 'next';
 
 import { siteDetails } from '@/data/siteDetails';
 
-export const SITE_TITLE =
-  'Ask Dr. Jan | Las Vegas Real Estate | Berkshire Hathaway HomeServices Nevada';
+export const SITE_TITLE = `${siteDetails.agent.listingExpertTitle} | Luxury Real Estate NV · CA · AZ`;
 
 export const SITE_DESCRIPTION =
-  'Ask Dr. Jan Duffy — Las Vegas real estate expert with 35+ years, $127M+ sold, backed by Berkshire Hathaway HomeServices Nevada. Current market data, home valuations, 55+ communities, luxury homes.';
+  'Dr. Jan Duffy is the Berkshire Hathaway HomeServices listing expert for luxury homes in Las Vegas, Nevada, California, and Arizona. Search MLS listings, list for top dollar, or find a home with a BHHS agent.';
 
 export const OG_IMAGE_PATH = '/opengraph-image';
 export const TWITTER_IMAGE_PATH = '/twitter-image';
@@ -58,6 +57,9 @@ export function buildTwitter(
   };
 }
 
+const googleSiteVerification =
+  process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION?.trim() || '';
+
 export const rootSiteMetadata: Metadata = {
   metadataBase: new URL(siteDetails.siteUrl),
   title: {
@@ -65,15 +67,26 @@ export const rootSiteMetadata: Metadata = {
     template: `%s | ${siteDetails.siteName}`,
   },
   description: SITE_DESCRIPTION,
+  alternates: {
+    canonical: siteDetails.siteUrl,
+  },
+  ...(googleSiteVerification
+    ? {
+        verification: {
+          google: googleSiteVerification,
+        },
+      }
+    : {}),
   keywords: [
-    'Las Vegas real estate',
-    'Berkshire Hathaway Las Vegas',
-    'Las Vegas homes for sale',
-    'Summerlin real estate',
-    'Henderson real estate',
-    '55+ communities Las Vegas',
+    'Berkshire Hathaway HomeServices',
+    'BHHS listing expert',
     'luxury homes Las Vegas',
-    'Dr. Jan Duffy',
+    'Las Vegas real estate',
+    'Nevada California Arizona luxury homes',
+    'Summerlin luxury homes',
+    'Henderson real estate',
+    'Dr. Jan Duffy realtor',
+    'list home Berkshire Hathaway',
   ],
   authors: [{ name: siteDetails.agent.name }],
   openGraph: buildOpenGraph(),

@@ -1,15 +1,17 @@
-import RealScoutWidgetLazy from '@/components/RealScoutWidgetLazy';
 import CTASection from '@/components/CTASection';
-import Container from '@/components/Container';
 import Section from '@/components/Section';
+import PageHero from '@/components/PageHero';
+import HeroRealScoutBand from '@/components/HeroRealScoutBand';
+import ListingExpertAwardsStrip from '@/components/ListingExpertAwardsStrip';
+import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection';
+import { marketingHeroImages } from '@/lib/marketing-heroes';
 import { siteDetails } from '@/data/siteDetails';
 import SchemaMarkup from '@/components/SchemaMarkup';
-import { generateBreadcrumbSchema } from '@/lib/schema';
+import MarketingPageSeoTail from '@/components/MarketingPageSeoTail';
+import { metadataForPath, seoEntryForPath } from '@/lib/page-seo-config';
+import { buildStandardPageSchemas } from '@/lib/schema';
 
-export const metadata = {
-  title: 'New Construction Homes Las Vegas | Builder Communities | Dr. Jan Duffy',
-  description: 'Find new construction homes in Las Vegas from top builders. Century Communities, KB Home, Lennar, Pulte, Toll Brothers. Current incentives and warranties.',
-};
+export const metadata = metadataForPath('/new-construction');
 
 const builders = [
   { name: 'Century Communities', description: 'Modern designs and energy-efficient homes' },
@@ -20,6 +22,7 @@ const builders = [
 ];
 
 export default function NewConstructionPage() {
+  const seo = seoEntryForPath('/new-construction');
   const breadcrumbs = [
     { name: 'Home', url: siteDetails.siteUrl },
     { name: 'New Construction', url: `${siteDetails.siteUrl}/new-construction` },
@@ -27,20 +30,24 @@ export default function NewConstructionPage() {
 
   return (
     <>
-      <SchemaMarkup schemas={[generateBreadcrumbSchema(breadcrumbs)]} />
+      <SchemaMarkup
+        schemas={buildStandardPageSchemas({
+          path: seo.path,
+          pageName: seo.pageName,
+          pageDescription: seo.description,
+          breadcrumbs,
+        })}
+      />
 
-      {/* Hero */}
-      <section className="relative bg-gradient-to-br from-primary via-primary-accent to-secondary text-white py-20">
-        <Container>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 font-display">
-            New Construction Homes Las Vegas
-          </h1>
-          <p className="text-xl text-white/90 max-w-3xl">
-            Discover brand new homes from Las Vegas's top builders. Current
-            incentives, warranties, and the latest designs await.
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="BHHS new construction"
+        title="New Luxury Construction in Las Vegas"
+        subtitle={`Builder incentives, lot premiums, and MLS resale comps — search with ${siteDetails.agent.name}, ${siteDetails.agent.listingExpertTitle.toLowerCase()}.`}
+        imageSrc={marketingHeroImages.buyerSearch}
+        imageAlt="New construction luxury home in Las Vegas"
+      />
+      <ListingExpertAwardsStrip />
+      <HeroRealScoutBand widgetId="new-construction-hero-listings" />
 
       {/* Overview */}
       <Section
@@ -257,22 +264,14 @@ export default function NewConstructionPage() {
         </div>
       </Section>
 
-      {/* RealScout Widget */}
-      <Section
-        id="search"
-        title="Search New Construction"
-        description="Browse new construction listings and communities"
-        className="bg-warm-gray"
-      >
-        <RealScoutWidgetLazy
-          className="min-h-[600px]"
-        />
-      </Section>
+      <CalendlyBookingSection persona="buyer" pagePath="/new-construction" />
 
       <CTASection
         title="Ready to Explore New Construction?"
         description="Let's find your perfect new home. I'll help you navigate builder incentives and find the best value."
       />
+
+      <MarketingPageSeoTail path="/new-construction" />
     </>
   );
 }

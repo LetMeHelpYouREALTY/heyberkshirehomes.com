@@ -1,16 +1,20 @@
 import CTASection from '@/components/CTASection';
-import Container from '@/components/Container';
 import Section from '@/components/Section';
+import PageHero from '@/components/PageHero';
+import HeroRealScoutBand from '@/components/HeroRealScoutBand';
+import ListingExpertAwardsStrip from '@/components/ListingExpertAwardsStrip';
+import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection';
+import { marketingHeroImages } from '@/lib/marketing-heroes';
 import { siteDetails } from '@/data/siteDetails';
 import SchemaMarkup from '@/components/SchemaMarkup';
-import { generateBreadcrumbSchema } from '@/lib/schema';
+import MarketingPageSeoTail from '@/components/MarketingPageSeoTail';
+import { metadataForPath, seoEntryForPath } from '@/lib/page-seo-config';
+import { buildStandardPageSchemas } from '@/lib/schema';
 
-export const metadata = {
-  title: 'Divorce Real Estate Las Vegas | Sensitive & Discreet | Dr. Jan Duffy',
-  description: 'Expert guidance for real estate during divorce. Sensitive, discreet service for quick, clean property sales. Las Vegas divorce real estate specialist.',
-};
+export const metadata = metadataForPath('/divorce-real-estate');
 
 export default function DivorceRealEstatePage() {
+  const seo = seoEntryForPath('/divorce-real-estate');
   const breadcrumbs = [
     { name: 'Home', url: siteDetails.siteUrl },
     { name: 'Divorce Real Estate', url: `${siteDetails.siteUrl}/divorce-real-estate` },
@@ -18,20 +22,24 @@ export default function DivorceRealEstatePage() {
 
   return (
     <>
-      <SchemaMarkup schemas={[generateBreadcrumbSchema(breadcrumbs)]} />
+      <SchemaMarkup
+        schemas={buildStandardPageSchemas({
+          path: seo.path,
+          pageName: seo.pageName,
+          pageDescription: seo.description,
+          breadcrumbs,
+        })}
+      />
 
-      {/* Hero */}
-      <section className="relative bg-gradient-to-br from-primary via-primary-accent to-secondary text-white py-20">
-        <Container>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 font-display">
-            Divorce Real Estate Services
-          </h1>
-          <p className="text-xl text-white/90 max-w-3xl">
-            Sensitive, discreet guidance for real estate during divorce. Quick,
-            clean sales with complete confidentiality.
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="Confidential listing strategy"
+        title="Divorce Real Estate — Discreet Luxury Home Sales"
+        subtitle={`${siteDetails.agent.listingAwards}. Neutral, court-aware listing plans from ${siteDetails.agent.name} at Berkshire Hathaway HomeServices.`}
+        imageSrc={marketingHeroImages.listingStaging}
+        imageAlt="Professionally staged luxury home ready for listing"
+      />
+      <ListingExpertAwardsStrip />
+      <HeroRealScoutBand widgetId="divorce-hero-listings" />
 
       {/* Overview */}
       <Section
@@ -311,10 +319,14 @@ export default function DivorceRealEstatePage() {
         </div>
       </Section>
 
+      <CalendlyBookingSection persona="listing" pagePath="/divorce-real-estate" />
+
       <CTASection
         title="Need Help with Divorce Real Estate?"
         description="Let's discuss your situation in complete confidence. Sensitive, discreet, and efficient service."
       />
+
+      <MarketingPageSeoTail path="/divorce-real-estate" />
     </>
   );
 }

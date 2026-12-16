@@ -1,16 +1,20 @@
 import CTASection from '@/components/CTASection';
-import Container from '@/components/Container';
 import Section from '@/components/Section';
+import PageHero from '@/components/PageHero';
+import HeroRealScoutBand from '@/components/HeroRealScoutBand';
+import ListingExpertAwardsStrip from '@/components/ListingExpertAwardsStrip';
+import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection';
+import { marketingHeroImages } from '@/lib/marketing-heroes';
 import { siteDetails } from '@/data/siteDetails';
 import SchemaMarkup from '@/components/SchemaMarkup';
-import { generateBreadcrumbSchema } from '@/lib/schema';
+import MarketingPageSeoTail from '@/components/MarketingPageSeoTail';
+import { metadataForPath, seoEntryForPath } from '@/lib/page-seo-config';
+import { buildStandardPageSchemas } from '@/lib/schema';
 
-export const metadata = {
-  title: 'Probate Real Estate Las Vegas | Estate Sales | Dr. Jan Duffy',
-  description: `Expert guidance for probate real estate in Las Vegas. Helpful, patient service for estate sales and property transfers. Call ${siteDetails.contact.primaryPhone}.`,
-};
+export const metadata = metadataForPath('/probate-real-estate');
 
 export default function ProbateRealEstatePage() {
+  const seo = seoEntryForPath('/probate-real-estate');
   const breadcrumbs = [
     { name: 'Home', url: siteDetails.siteUrl },
     { name: 'Probate Real Estate', url: `${siteDetails.siteUrl}/probate-real-estate` },
@@ -18,21 +22,24 @@ export default function ProbateRealEstatePage() {
 
   return (
     <>
-      <SchemaMarkup schemas={[generateBreadcrumbSchema(breadcrumbs)]} />
+      <SchemaMarkup
+        schemas={buildStandardPageSchemas({
+          path: seo.path,
+          pageName: seo.pageName,
+          pageDescription: seo.description,
+          breadcrumbs,
+        })}
+      />
 
-      {/* Hero */}
-      <section className="relative bg-gradient-to-br from-primary via-primary-accent to-secondary text-white py-20">
-        <Container>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 font-display">
-            Probate Real Estate Services
-          </h1>
-          <p className="text-xl text-white/90 max-w-3xl">
-            Helpful, patient guidance for estate sales and property transfers.
-            Understanding the probate process and making it as smooth as
-            possible.
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="Estate listing expert"
+        title="Probate & Estate Luxury Home Sales"
+        subtitle={`Award-winning listing strategy for heirs and trustees — ${siteDetails.agent.name}, ${siteDetails.agent.brokerage}.`}
+        imageSrc={marketingHeroImages.listingStaging}
+        imageAlt="Luxury home exterior for estate sale listing"
+      />
+      <ListingExpertAwardsStrip />
+      <HeroRealScoutBand widgetId="probate-hero-listings" />
 
       {/* Overview */}
       <Section
@@ -356,10 +363,14 @@ export default function ProbateRealEstatePage() {
         </div>
       </Section>
 
+      <CalendlyBookingSection persona="listing" pagePath="/probate-real-estate" />
+
       <CTASection
         title="Need Help with Probate Real Estate?"
         description="Let's discuss your situation. Patient, helpful guidance every step of the way."
       />
+
+      <MarketingPageSeoTail path="/probate-real-estate" />
     </>
   );
 }

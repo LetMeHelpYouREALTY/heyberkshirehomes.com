@@ -1,6 +1,6 @@
 import { Community } from '@/lib/communities';
 import { siteDetails } from '@/data/siteDetails';
-import RealScoutWidgetLazy from '../RealScoutWidgetLazy';
+import Link from 'next/link';
 import Section from '../Section';
 
 interface CommunityListingsProps {
@@ -43,18 +43,17 @@ export default function CommunityListings({ community }: CommunityListingsProps)
         </div>
       </div>
 
-      {/* RealScout Widget with Price Filters - Using iframe embed */}
-      {/* Note: Community filtering is done within the RealScout widget interface */}
-      <div className="bg-white rounded-lg shadow-lg p-6">
-        <RealScoutWidgetLazy
-          widgetId={`realscout-${community.slug}`}
-          priceMin={community.priceMin}
-          priceMax={community.priceMax}
-          className="min-h-[600px]"
-        />
-        <p className="text-sm text-slate text-center mt-4 italic">
-          Use the search filters within the widget to filter by {community.name} or other communities.
+      <div className="bg-white rounded-lg shadow-lg p-6 text-center">
+        <p className="text-slate mb-4">
+          MLS search for {community.name} is at the top of this page — filtered to typical
+          prices from {community.priceRange}.
         </p>
+        <Link
+          href="#listings-search"
+          className="inline-block bg-primary text-white hover:bg-primary-accent px-8 py-3 rounded-full font-semibold transition-colors"
+        >
+          Search {community.name} listings
+        </Link>
       </div>
 
       <div className="mt-8 text-center">

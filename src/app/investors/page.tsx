@@ -1,17 +1,20 @@
-import RealScoutWidgetLazy from '@/components/RealScoutWidgetLazy';
 import CTASection from '@/components/CTASection';
-import Container from '@/components/Container';
 import Section from '@/components/Section';
+import PageHero from '@/components/PageHero';
+import HeroRealScoutBand from '@/components/HeroRealScoutBand';
+import ListingExpertAwardsStrip from '@/components/ListingExpertAwardsStrip';
+import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection';
+import { marketingHeroImages } from '@/lib/marketing-heroes';
 import { siteDetails } from '@/data/siteDetails';
 import SchemaMarkup from '@/components/SchemaMarkup';
-import { generateBreadcrumbSchema } from '@/lib/schema';
+import MarketingPageSeoTail from '@/components/MarketingPageSeoTail';
+import { metadataForPath, seoEntryForPath } from '@/lib/page-seo-config';
+import { buildStandardPageSchemas } from '@/lib/schema';
 
-export const metadata = {
-  title: 'Las Vegas Investment Properties | ROI & Cash Flow Analysis | Dr. Jan Duffy',
-  description: 'Las Vegas real estate investment opportunities. ROI analysis, cap rates, cash flow projections, and market data for investors.',
-};
+export const metadata = metadataForPath('/investors');
 
 export default function InvestorsPage() {
+  const seo = seoEntryForPath('/investors');
   const breadcrumbs = [
     { name: 'Home', url: siteDetails.siteUrl },
     { name: 'Investors', url: `${siteDetails.siteUrl}/investors` },
@@ -19,20 +22,24 @@ export default function InvestorsPage() {
 
   return (
     <>
-      <SchemaMarkup schemas={[generateBreadcrumbSchema(breadcrumbs)]} />
+      <SchemaMarkup
+        schemas={buildStandardPageSchemas({
+          path: seo.path,
+          pageName: seo.pageName,
+          pageDescription: seo.description,
+          breadcrumbs,
+        })}
+      />
 
-      {/* Hero */}
-      <section className="relative bg-gradient-to-br from-primary via-primary-accent to-secondary text-white py-20">
-        <Container>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 font-display">
-            Las Vegas Investment Properties
-          </h1>
-          <p className="text-xl text-white/90 max-w-3xl">
-            Data-driven real estate investment opportunities in Las Vegas. ROI
-            analysis, cap rates, cash flow projections, and market insights.
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="BHHS luxury markets"
+        title="Luxury & Rental Investment Properties — Nevada, California, Arizona"
+        subtitle={`ROI-focused search with ${siteDetails.agent.name}. Listing strategy awards inform which submarkets hold value for investors.`}
+        imageSrc={marketingHeroImages.buyerSearch}
+        imageAlt="Investment property analytics and Las Vegas homes"
+      />
+      <ListingExpertAwardsStrip />
+      <HeroRealScoutBand widgetId="investors-hero-listings" />
 
       {/* Why Las Vegas */}
       <Section
@@ -260,22 +267,14 @@ export default function InvestorsPage() {
         </div>
       </Section>
 
-      {/* RealScout Widget */}
-      <Section
-        id="search"
-        title="Search Investment Properties"
-        description="Browse investment opportunities in Las Vegas"
-        className="bg-warm-gray"
-      >
-        <RealScoutWidgetLazy
-          className="min-h-[600px]"
-        />
-      </Section>
+      <CalendlyBookingSection persona="strategy" pagePath="/investors" />
 
       <CTASection
         title="Ready to Build Your Investment Portfolio?"
         description="Let's discuss your investment goals and find properties that match your strategy. Data-driven analysis and expert guidance."
       />
+
+      <MarketingPageSeoTail path="/investors" />
     </>
   );
 }

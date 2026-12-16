@@ -14,14 +14,16 @@ import CommunityMap from '@/components/communities/CommunityMap';
 import CommunityFAQ from '@/components/communities/CommunityFAQ';
 import CommunityCTA from '@/components/communities/CommunityCTA';
 import Container from '@/components/Container';
-import RealScoutWidgetLazy from '@/components/RealScoutWidgetLazy';
+import HeroRealScoutBand from '@/components/HeroRealScoutBand';
 import CTASection from '@/components/CTASection';
 import SchemaMarkup from '@/components/SchemaMarkup';
 import {
-  generateBreadcrumbSchema,
+  buildStandardPageSchemas,
   generateRealEstateListingSchema,
-  generateOrganizationSchema,
 } from '@/lib/schema';
+import { buildPageMetadata } from '@/lib/page-metadata';
+import MarketingPageSeoTail from '@/components/MarketingPageSeoTail';
+import { leadAnswerForPath } from '@/data/page-aeo';
 import { siteDetails } from '@/data/siteDetails';
 
 // Combine all community slugs for static generation
@@ -44,17 +46,10 @@ export async function generateMetadata({
   // Try detailed 55+ community data first
   const detailedCommunity = await getCommunityData(slug);
   if (detailedCommunity) {
-    return {
-      title: `${detailedCommunity.name} Homes for Sale | 55+ Community Las Vegas | Dr. Jan Duffy`,
-      description: `Search ${detailedCommunity.name} homes for sale in ${detailedCommunity.location}. ${detailedCommunity.homeCount} homes, prices from ${detailedCommunity.priceRange}. Expert 55+ community guidance from Dr. Jan Duffy, BHHS Nevada Properties.`,
-      keywords: detailedCommunity.seoKeywords.join(', '),
-      openGraph: {
-        title: `${detailedCommunity.name} Homes for Sale | 55+ Community Las Vegas`,
-        description: `${detailedCommunity.tagline}. ${detailedCommunity.homeCount} homes from ${detailedCommunity.priceRange}.`,
-        url: `${siteDetails.siteUrl}/communities/${slug}`,
-        type: 'website',
-      },
-    };
+    const path = `/communities/${slug}`;
+    const title = `${detailedCommunity.name} Homes for Sale | 55+ Las Vegas`;
+    const description = `Search ${detailedCommunity.name} homes in ${detailedCommunity.location}. ${detailedCommunity.homeCount} homes from ${detailedCommunity.priceRange}. ${siteDetails.agent.listingExpertTitle}.`;
+    return buildPageMetadata({ path, title, description });
   }
 
   // Fall back to simple community data
@@ -65,15 +60,12 @@ export async function generateMetadata({
     };
   }
 
-  return {
-    title: `${community.name} Homes for Sale | Las Vegas Real Estate | Dr. Jan Duffy`,
-    description: `${community.description} Find homes for sale in ${community.name}, Las Vegas. ${siteDetails.agent.experience} of expertise.`,
-    openGraph: {
-      title: `${community.name} Homes for Sale | Las Vegas Real Estate`,
-      description: community.description,
-      url: `${siteDetails.siteUrl}/communities/${slug}`,
-    },
-  };
+  const path = `/communities/${slug}`;
+  return buildPageMetadata({
+    path,
+    title: `${community.name} Homes for Sale | Las Vegas`,
+    description: `${community.description} ${siteDetails.agent.listingExpertTitle}. ${siteDetails.agent.experience}.`,
+  });
 }
 
 export default async function CommunityPage({
@@ -99,23 +91,37 @@ export default async function CommunityPage({
       { name: detailedCommunity.name, url: `${siteDetails.siteUrl}/communities/${slug}` },
     ];
 
+    const communityPath = `/communities/${slug}`;
+    const pageDescription = `${detailedCommunity.name} homes for sale in ${detailedCommunity.location}. ${detailedCommunity.overview.slice(0, 140)}…`;
+
     return (
       <>
         <SchemaMarkup
           schemas={[
-            generateBreadcrumbSchema(breadcrumbs),
+            ...buildStandardPageSchemas({
+              path: communityPath,
+              pageName: `${detailedCommunity.name} Homes for Sale`,
+              pageDescription,
+              breadcrumbs,
+            }),
             generateRealEstateListingSchema({
               name: `${detailedCommunity.name} Homes for Sale`,
               description: detailedCommunity.overview,
               address: detailedCommunity.locationInfo.address,
               price: detailedCommunity.priceRange,
-              url: `${siteDetails.siteUrl}/communities/${slug}`,
+              url: `${siteDetails.siteUrl}${communityPath}`,
             }),
-            generateOrganizationSchema(),
           ]}
         />
 
         <CommunityHero community={detailedCommunity} />
+        <HeroRealScoutBand
+          widgetId={`community-${slug}-hero-listings`}
+          title={`Search ${detailedCommunity.name} Listings`}
+          description="Live MLS homes for sale — updated daily with Berkshire Hathaway HomeServices search."
+          priceMin={detailedCommunity.priceMin}
+          priceMax={detailedCommunity.priceMax}
+        />
         <CommunityOverview community={detailedCommunity} />
         <CommunityListings community={detailedCommunity} />
         <CommunityAmenities community={detailedCommunity} />
@@ -124,6 +130,11 @@ export default async function CommunityPage({
         <CommunityMap community={detailedCommunity} />
         <CommunityFAQ community={detailedCommunity} />
         <CommunityCTA community={detailedCommunity} />
+
+        <MarketingPageSeoTail
+          path={communityPath}
+          leadAnswer={leadAnswerForPath(communityPath)}
+        />
       </>
     );
   }
@@ -139,23 +150,29 @@ export default async function CommunityPage({
     ?.map((relatedSlug) => getCommunityBySlug(relatedSlug))
     .filter((c): c is NonNullable<typeof c> => Boolean(c))) || [];
 
+  const communityPath = `/communities/${slug}`;
   const breadcrumbs = [
     { name: 'Home', url: siteDetails.siteUrl },
     { name: 'Communities', url: `${siteDetails.siteUrl}/communities` },
-    { name: community.name, url: `${siteDetails.siteUrl}/communities/${slug}` },
+    { name: community.name, url: `${siteDetails.siteUrl}${communityPath}` },
   ];
 
   return (
     <>
       <SchemaMarkup
         schemas={[
-          generateBreadcrumbSchema(breadcrumbs),
+          ...buildStandardPageSchemas({
+            path: communityPath,
+            pageName: `${community.name} Homes for Sale`,
+            pageDescription: community.description,
+            breadcrumbs,
+          }),
           generateRealEstateListingSchema({
             name: `${community.name} Homes for Sale`,
             description: community.description,
             address: `${community.name}, Las Vegas, NV`,
             price: community.priceRange,
-            url: `${siteDetails.siteUrl}/communities/${slug}`,
+            url: `${siteDetails.siteUrl}${communityPath}`,
           }),
         ]}
       />
@@ -180,6 +197,12 @@ export default async function CommunityPage({
           </p>
         </Container>
       </section>
+
+      <HeroRealScoutBand
+        widgetId={`community-${slug}-hero-listings`}
+        title={`Search ${community.name} Homes for Sale`}
+        description="Browse live MLS listings with Berkshire Hathaway HomeServices search."
+      />
 
       {/* Quick Stats */}
       <section className="bg-white border-b py-8">
@@ -304,46 +327,6 @@ export default async function CommunityPage({
         </Container>
       </section>
 
-      {/* RealScout Widget */}
-      <section className="bg-cream py-12">
-        <Container>
-          <div className="max-w-4xl mx-auto mb-8">
-            <h2 className="text-3xl font-bold mb-4 text-center font-display">
-              Homes for Sale in {community.name}
-            </h2>
-            <p className="text-slate text-center mb-6 text-lg">
-              Browse current listings in {community.name} with our comprehensive property search. All listings are updated daily from the MLS, giving you access to the most current inventory available in this Las Vegas community.
-            </p>
-            <div className="bg-primary/5 rounded-xl p-6 border-l-4 border-gold mb-6">
-              <h3 className="text-xl font-bold text-primary mb-3 font-display">Search Features</h3>
-              <ul className="space-y-2 text-slate text-sm">
-                <li className="flex items-start">
-                  <span className="text-gold mr-2 font-bold">✓</span>
-                  <span><strong>Real-Time MLS Data:</strong> All listings are pulled directly from the MLS and updated daily, ensuring you see the most current inventory.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-gold mr-2 font-bold">✓</span>
-                  <span><strong>Advanced Filters:</strong> Filter by price, bedrooms, bathrooms, square footage, and more to find exactly what you're looking for.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-gold mr-2 font-bold">✓</span>
-                  <span><strong>Community-Specific Results:</strong> Search results are automatically filtered to show only properties in {community.name}.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-gold mr-2 font-bold">✓</span>
-                  <span><strong>Off-Market Access:</strong> Call Dr. Jan at {siteDetails.contact.primaryPhone} for access to pocket listings, coming soon properties, and exclusive opportunities not available on public MLS.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <RealScoutWidgetLazy
-            className="min-h-[600px]"
-          />
-          <p className="text-sm text-slate text-center mt-4 italic">
-            Use the search filters within the widget to filter by {community.name} or other communities. Price range: {community.priceRange}
-          </p>
-        </Container>
-      </section>
 
       {/* Market Insights */}
       <section className="py-12 bg-warm-gray">
@@ -455,6 +438,11 @@ export default async function CommunityPage({
       <CTASection
         title={`Thinking About ${community.name}?`}
         description={`Let's find your perfect home in ${community.name}. ${siteDetails.agent.tagline}`}
+      />
+
+      <MarketingPageSeoTail
+        path={communityPath}
+        leadAnswer={leadAnswerForPath(communityPath)}
       />
     </>
   );

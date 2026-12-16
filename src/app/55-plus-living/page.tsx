@@ -1,22 +1,25 @@
-import RealScoutWidgetLazy from '@/components/RealScoutWidgetLazy';
 import CTASection from '@/components/CTASection';
-import Container from '@/components/Container';
 import Section from '@/components/Section';
+import PageHero from '@/components/PageHero';
+import HeroRealScoutBand from '@/components/HeroRealScoutBand';
+import ListingExpertAwardsStrip from '@/components/ListingExpertAwardsStrip';
+import CalendlyBookingSection from '@/components/calendly/CalendlyBookingSection';
+import { marketingHeroImages } from '@/lib/marketing-heroes';
 import { getCommunitiesByCategory } from '@/data/communities';
 import { getAll55PlusCommunities } from '@/lib/communities';
 import CommunityCard from '@/components/CommunityCard';
 import { siteDetails } from '@/data/siteDetails';
 import SchemaMarkup from '@/components/SchemaMarkup';
-import { generateBreadcrumbSchema } from '@/lib/schema';
+import MarketingPageSeoTail from '@/components/MarketingPageSeoTail';
+import { metadataForPath, seoEntryForPath } from '@/lib/page-seo-config';
+import { buildStandardPageSchemas } from '@/lib/schema';
 
-export const metadata = {
-  title: '55+ Communities Las Vegas | Active Adult Living | Dr. Jan Duffy',
-  description: 'Discover 55+ active adult communities in Las Vegas. Resort-style amenities, golf courses, and vibrant social scenes. Sun City, Del Webb, and more.',
-};
+export const metadata = metadataForPath('/55-plus-living');
 
 const activeAdultCommunities = getCommunitiesByCategory('55plus');
 
 export default function ActiveAdultPage() {
+  const seo = seoEntryForPath('/55-plus-living');
   const breadcrumbs = [
     { name: 'Home', url: siteDetails.siteUrl },
     { name: '55+ Living', url: `${siteDetails.siteUrl}/55-plus-living` },
@@ -24,21 +27,24 @@ export default function ActiveAdultPage() {
 
   return (
     <>
-      <SchemaMarkup schemas={[generateBreadcrumbSchema(breadcrumbs)]} />
+      <SchemaMarkup
+        schemas={buildStandardPageSchemas({
+          path: seo.path,
+          pageName: seo.pageName,
+          pageDescription: seo.description,
+          breadcrumbs,
+        })}
+      />
 
-      {/* Hero */}
-      <section className="relative bg-gradient-to-br from-primary via-primary-accent to-secondary text-white py-20">
-        <Container>
-          <h1 className="text-4xl md:text-5xl font-bold mb-4 font-display">
-            55+ Active Adult Communities Las Vegas
-          </h1>
-          <p className="text-xl text-white/90 max-w-3xl">
-            Discover resort-style living in Las Vegas's premier 55+ communities.
-            Golf courses, fitness centers, social clubs, and an active lifestyle
-            await.
-          </p>
-        </Container>
-      </section>
+      <PageHero
+        eyebrow="BHHS active adult living"
+        title="55+ Luxury Communities in Las Vegas"
+        subtitle={`Find resort-style homes with a Berkshire Hathaway HomeServices agent — buyer consults with ${siteDetails.agent.name}, ${siteDetails.agent.listingExpertTitle.toLowerCase()}.`}
+        imageSrc={marketingHeroImages.luxuryEstate}
+        imageAlt="Active adult luxury community home in Las Vegas"
+      />
+      <ListingExpertAwardsStrip />
+      <HeroRealScoutBand widgetId="55plus-hero-listings" />
 
       {/* Overview */}
       <Section
@@ -219,22 +225,14 @@ export default function ActiveAdultPage() {
         </div>
       </Section>
 
-      {/* RealScout Widget */}
-      <Section
-        id="search"
-        title="Search 55+ Homes"
-        description="Browse active listings in 55+ communities"
-        className="bg-warm-gray"
-      >
-        <RealScoutWidgetLazy
-          className="min-h-[600px]"
-        />
-      </Section>
+      <CalendlyBookingSection persona="buyer" pagePath="/55-plus-living" />
 
       <CTASection
         title="Ready to Explore 55+ Living?"
         description="Let's find your perfect active adult community. Warm, helpful guidance every step of the way."
       />
+
+      <MarketingPageSeoTail path="/55-plus-living" />
     </>
   );
 }
