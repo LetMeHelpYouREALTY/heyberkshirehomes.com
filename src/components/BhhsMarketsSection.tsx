@@ -32,6 +32,7 @@ export default function BhhsMarketsSection() {
       id="bhhs-markets"
       title="Berkshire Hathaway HomeServices in Nevada, California & Arizona"
       description={`${siteDetails.agent.name} connects luxury buyers and sellers across three Western states through the BHHS network.`}
+      aeoSnippet={`GEO focus: Henderson NV office; service extends to ${siteDetails.contact.serviceAreaLabel}, California relocation, and Arizona seasonal estates.`}
       className="bg-white"
     >
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">

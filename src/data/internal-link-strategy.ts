@@ -112,6 +112,12 @@ export const relatedLinksByPath: Record<string, InternalLinkItem[]> = {
   ],
   '/privacy': [sitewideLinkHubs[4], sitewideLinkHubs[5]],
   '/terms': [sitewideLinkHubs[4], sitewideLinkHubs[5]],
+  '/listings/9528-rainfall-avenue': [
+    sitewideLinkHubs[1],
+    sitewideLinkHubs[0],
+    sitewideLinkHubs[2],
+    sitewideLinkHubs[5],
+  ],
 };
 
 export function relatedLinksForPath(path: string): InternalLinkItem[] {

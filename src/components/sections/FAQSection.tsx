@@ -17,12 +17,12 @@ const faqs = [
   {
     question: 'What is the current Las Vegas median home price?',
     answer:
-      'The Las Vegas median single-family home price hit a record $494,000 in June 2026 — up from $450K a year ago. Summerlin and Henderson luxury communities run $800K–$3M+. Call or text 702-500-1955 for a neighborhood-specific price range based on exactly where you\'re looking.',
+      `The Las Vegas median single-family home price hit a record $494,000 in June 2026 — up from $450K a year ago. Summerlin and Henderson luxury communities run $800K–$3M+. Call or text ${siteDetails.contact.primaryPhone} for a neighborhood-specific price range based on exactly where you\'re looking.`,
   },
   {
     question: 'Do you help with home valuations?',
     answer:
-      'Yes — and our valuations are based on closed MLS data, not algorithm estimates. With 35+ years and $127M+ in Las Vegas sales, we know what the market actually pays for specific streets, lot premiums, and upgrades. Text 702-500-1955 to schedule a no-obligation valuation.',
+      `Yes — and our valuations are based on closed MLS data, not algorithm estimates. With ${siteDetails.agent.experience} and ${siteDetails.agent.salesVolume} in Las Vegas sales, we know what the market actually pays for specific streets, lot premiums, and upgrades. Text ${siteDetails.contact.primaryPhone} to schedule a no-obligation valuation.`,
   },
   {
     question: 'Why list with Dr. Jan Duffy and Berkshire Hathaway HomeServices?',

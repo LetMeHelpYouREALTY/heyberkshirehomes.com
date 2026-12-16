@@ -1,5 +1,6 @@
 import SectionTitle from "./SectionTitle";
 import Container from "./Container";
+import { sectionAeoLine } from "@/lib/section-aeo";
 
 interface Props {
     id: string;
@@ -18,6 +19,8 @@ const Section: React.FC<React.PropsWithChildren<Props>> = ({
     className = '',
     children 
 }: React.PropsWithChildren<Props>) => {
+    const extractableAnswer = aeoSnippet ?? sectionAeoLine(id, title);
+
     return (
         <section id={id} className={`py-10 lg:py-20 ${className}`}>
             <Container>
@@ -25,13 +28,9 @@ const Section: React.FC<React.PropsWithChildren<Props>> = ({
                     <h2 className="text-center mb-4 text-3xl md:text-4xl font-bold font-display">{title}</h2>
                 </SectionTitle>
                 <p className="mb-6 text-center text-lg text-foreground-accent max-w-2xl mx-auto">{description}</p>
-                {aeoSnippet ? (
-                    <p className="mb-10 text-center text-base text-slate max-w-3xl mx-auto font-medium leading-relaxed">
-                        {aeoSnippet}
-                    </p>
-                ) : (
-                    <div className="mb-6" aria-hidden />
-                )}
+                <p className="mb-10 text-center text-base text-slate max-w-3xl mx-auto font-medium leading-relaxed">
+                    {extractableAnswer}
+                </p>
                 {children}
             </Container>
         </section>
