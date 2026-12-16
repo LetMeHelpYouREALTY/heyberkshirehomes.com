@@ -29,6 +29,8 @@ export const siteDetails = {
       city: 'Henderson',
       state: 'NV',
     },
+    /** 15-minute call on Calendly; replaces the old office Directions links. */
+    bookCallUrl: 'https://calendly.com/drjanduffy/15min?utm_source=heyberkshirehomes&utm_medium=website&utm_campaign=book-a-call',
     /** Client-facing markets (office may be in Henderson). */
     serviceAreaLabel:
       'Las Vegas, Henderson, Summerlin, and surrounding Southern Nevada',

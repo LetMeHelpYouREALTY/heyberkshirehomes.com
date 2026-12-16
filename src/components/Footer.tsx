@@ -130,6 +130,16 @@ const Footer: React.FC = () => {
                 <br />
                 Nevada License {siteDetails.agent.license}
               </li>
+              <li>
+                <a
+                  href={siteDetails.contact.bookCallUrl}
+                  className="hover:text-gold transition-colors text-sm underline"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Book a call
+                </a>
+              </li>
             </ul>
           </div>
         </div>

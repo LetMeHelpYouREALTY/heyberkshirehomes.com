@@ -53,7 +53,7 @@ export default function ContactFormClient() {
         description={`${siteDetails.agent.listingExpertTitle}. ${serviceAreaLabel}. Nevada, California, and Arizona luxury clients welcome.`}
         aeoSnippet={siteDetails.agent.listingAwards}
       >
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           <ContactCard
             title="Call or Text"
             body="Fastest for showings, listing strategy, or buyer search."
@@ -65,6 +65,13 @@ export default function ContactFormClient() {
             body="Luxury listings, relocation, or tri-state market questions."
             href={`mailto:${email}`}
             label={email}
+          />
+          <ContactCard
+            title="Book a Call"
+            body="A free 15-minute call about your neighborhood. No pitch."
+            href={siteDetails.contact.bookCallUrl}
+            label="Pick a time"
+            external
           />
         </div>
       </Section>

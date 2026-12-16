@@ -51,6 +51,15 @@ export default function PageAeoGeoBlock({
               <a className="underline text-gold-light hover:text-gold" href={`mailto:${email}`}>
                 {email}
               </a>
+              <br />
+              <a
+                className="underline text-gold-light hover:text-gold mt-1 inline-block"
+                href={siteDetails.contact.bookCallUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Book a 15-minute call
+              </a>
             </p>
           </div>
         </div>
