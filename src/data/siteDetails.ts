@@ -32,6 +32,9 @@ export const siteDetails = {
     },
     gbpMapsUrl:
       'https://www.google.com/maps/search/?api=1&query=3185+St+Rose+Pkwy+Suite+101+Henderson+NV+89052',
+    /** Client-facing markets (office may be in Henderson). */
+    serviceAreaLabel:
+      'Las Vegas, Henderson, Summerlin, and surrounding Southern Nevada',
   },
 
   agent: {

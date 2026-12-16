@@ -72,8 +72,8 @@ export function generateLocalBusinessSchema(): SchemaMarkup {
     address: postalAddress(),
     geo: {
       '@type': 'GeoCoordinates',
-      latitude: 36.0145,
-      longitude: -115.1177,
+      latitude: 35.99775,
+      longitude: -115.12316,
     },
     openingHoursSpecification: {
       '@type': 'OpeningHoursSpecification',

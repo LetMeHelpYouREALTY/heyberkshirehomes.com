@@ -358,6 +358,24 @@ export default function SellYourHomePage() {
         </div>
       </Section>
 
+      <Section
+        id="seller-faq"
+        title="Listing Expert FAQ"
+        description="Common questions about listing with Berkshire Hathaway HomeServices"
+        className="bg-white"
+      >
+        <div className="max-w-3xl mx-auto space-y-8">
+          {sellerFaqs.map((faq) => (
+            <div key={faq.question}>
+              <h3 className="text-xl font-bold text-primary font-display mb-2">
+                {faq.question}
+              </h3>
+              <p className="text-slate">{faq.answer}</p>
+            </div>
+          ))}
+        </div>
+      </Section>
+
       <CalendlyBookingSection persona="listing" pagePath="/sell-your-home" />
 
       <CTASection

@@ -298,7 +298,7 @@ export default function ContactPage() {
               License: {siteDetails.agent.license}
             </p>
             <p className="text-foreground-accent mb-6">
-              Serving {siteDetails.contact.officeAddress.city}, {siteDetails.contact.officeAddress.state} and surrounding areas
+              Serving {siteDetails.contact.serviceAreaLabel}
             </p>
             <div className="aspect-video bg-gray-200 rounded-lg flex items-center justify-center mb-6">
               <p className="text-foreground-accent">

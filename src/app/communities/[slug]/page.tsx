@@ -14,7 +14,6 @@ import CommunityMap from '@/components/communities/CommunityMap';
 import CommunityFAQ from '@/components/communities/CommunityFAQ';
 import CommunityCTA from '@/components/communities/CommunityCTA';
 import Container from '@/components/Container';
-import RealScoutWidgetLazy from '@/components/RealScoutWidgetLazy';
 import HeroRealScoutBand from '@/components/HeroRealScoutBand';
 import CTASection from '@/components/CTASection';
 import SchemaMarkup from '@/components/SchemaMarkup';
@@ -121,6 +120,8 @@ export default async function CommunityPage({
           widgetId={`community-${slug}-hero-listings`}
           title={`Search ${detailedCommunity.name} Listings`}
           description="Live MLS homes for sale — updated daily with Berkshire Hathaway HomeServices search."
+          priceMin={detailedCommunity.priceMin}
+          priceMax={detailedCommunity.priceMax}
         />
         <CommunityOverview community={detailedCommunity} />
         <CommunityListings community={detailedCommunity} />
@@ -316,46 +317,6 @@ export default async function CommunityPage({
         </Container>
       </section>
 
-      {/* RealScout Widget */}
-      <section className="bg-cream py-12">
-        <Container>
-          <div className="max-w-4xl mx-auto mb-8">
-            <h2 className="text-3xl font-bold mb-4 text-center font-display">
-              Homes for Sale in {community.name}
-            </h2>
-            <p className="text-slate text-center mb-6 text-lg">
-              Browse current listings in {community.name} with our comprehensive property search. All listings are updated daily from the MLS, giving you access to the most current inventory available in this Las Vegas community.
-            </p>
-            <div className="bg-primary/5 rounded-xl p-6 border-l-4 border-gold mb-6">
-              <h3 className="text-xl font-bold text-primary mb-3 font-display">Search Features</h3>
-              <ul className="space-y-2 text-slate text-sm">
-                <li className="flex items-start">
-                  <span className="text-gold mr-2 font-bold">✓</span>
-                  <span><strong>Real-Time MLS Data:</strong> All listings are pulled directly from the MLS and updated daily, ensuring you see the most current inventory.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-gold mr-2 font-bold">✓</span>
-                  <span><strong>Advanced Filters:</strong> Filter by price, bedrooms, bathrooms, square footage, and more to find exactly what you're looking for.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-gold mr-2 font-bold">✓</span>
-                  <span><strong>Community-Specific Results:</strong> Search results are automatically filtered to show only properties in {community.name}.</span>
-                </li>
-                <li className="flex items-start">
-                  <span className="text-gold mr-2 font-bold">✓</span>
-                  <span><strong>Off-Market Access:</strong> Call Dr. Jan at {siteDetails.contact.primaryPhone} for access to pocket listings, coming soon properties, and exclusive opportunities not available on public MLS.</span>
-                </li>
-              </ul>
-            </div>
-          </div>
-          <RealScoutWidgetLazy
-            className="min-h-[600px]"
-          />
-          <p className="text-sm text-slate text-center mt-4 italic">
-            Use the search filters within the widget to filter by {community.name} or other communities. Price range: {community.priceRange}
-          </p>
-        </Container>
-      </section>
 
       {/* Market Insights */}
       <section className="py-12 bg-warm-gray">
