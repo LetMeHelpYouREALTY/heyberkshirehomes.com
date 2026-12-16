@@ -10,10 +10,8 @@ function postalAddress() {
   const { officeAddress } = siteDetails.contact;
   return {
     '@type': 'PostalAddress',
-    streetAddress: officeAddress.street,
     addressLocality: officeAddress.city,
     addressRegion: officeAddress.state,
-    postalCode: officeAddress.zip,
     addressCountry: 'US',
   };
 }

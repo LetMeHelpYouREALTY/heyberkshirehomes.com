@@ -40,13 +40,7 @@ export default function ContactFormClient() {
     }, 1000);
   };
 
-  const { officeAddress, gbpMapsUrl, primaryPhone, email, serviceAreaLabel } =
-    siteDetails.contact;
-  const addressLine = `${officeAddress.street}, ${officeAddress.city}, ${officeAddress.state} ${officeAddress.zip}`;
-  const embedKey = process.env.NEXT_PUBLIC_GOOGLE_MAPS_EMBED_KEY;
-  const mapEmbedSrc = embedKey
-    ? `https://www.google.com/maps/embed/v1/place?key=${embedKey}&q=${encodeURIComponent(addressLine)}`
-    : '';
+  const { primaryPhone, email, serviceAreaLabel } = siteDetails.contact;
 
   const inputClass =
     'w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary focus:border-primary';
@@ -59,7 +53,7 @@ export default function ContactFormClient() {
         description={`${siteDetails.agent.listingExpertTitle}. ${serviceAreaLabel}. Nevada, California, and Arizona luxury clients welcome.`}
         aeoSnippet={siteDetails.agent.listingAwards}
       >
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <ContactCard
             title="Call or Text"
             body="Fastest for showings, listing strategy, or buyer search."
@@ -71,13 +65,6 @@ export default function ContactFormClient() {
             body="Luxury listings, relocation, or tri-state market questions."
             href={`mailto:${email}`}
             label={email}
-          />
-          <ContactCard
-            title="Directions"
-            body={siteDetails.agent.brokerage}
-            href={gbpMapsUrl}
-            label="Google Maps"
-            external
           />
         </div>
       </Section>
@@ -186,27 +173,14 @@ export default function ContactFormClient() {
 
       <Section
         id="map"
-        title="Berkshire Hathaway HomeServices Office & Service Area"
+        title="Berkshire Hathaway HomeServices Service Area"
         description={serviceAreaLabel}
-        aeoSnippet={`Office NAP matches Google Business Profile: ${addressLine}.`}
+        aeoSnippet={`${siteDetails.agent.name}, ${siteDetails.agent.brokerage}, Nevada License ${siteDetails.agent.license}.`}
       >
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-foreground-accent mb-4">{addressLine}</p>
-          {mapEmbedSrc ? (
-            <iframe
-              title="BHHS Nevada Properties office — Henderson NV"
-              src={mapEmbedSrc}
-              className="w-full aspect-video rounded-lg border-0 mb-6"
-              loading="lazy"
-              allowFullScreen
-            />
-          ) : (
-            <p className="mb-6">
-              <a href={gbpMapsUrl} className="text-primary underline">
-                View office on Google Maps
-              </a>
-            </p>
-          )}
+          <p className="text-foreground-accent mb-4">
+            {siteDetails.agent.brokerage} · Nevada License {siteDetails.agent.license}
+          </p>
           <a
             href={`tel:${primaryPhone}`}
             className="inline-block bg-primary text-white px-6 py-3 rounded-full font-semibold"

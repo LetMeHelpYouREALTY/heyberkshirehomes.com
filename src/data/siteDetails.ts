@@ -24,14 +24,11 @@ export const siteDetails = {
     primaryPhone: callActionTrackingPhone || '702-842-1192',
     professionalPhone: callActionTrackingPhone || '702-842-1192',
     email: 'DrDuffy@HeyBerkshireHomes.com',
+    /** City only: 3185 St Rose Pkwy belongs to macdonaldhighlandshomes.com (its Google Business Profile). */
     officeAddress: {
-      street: '3185 St Rose Pkwy, Suite 101',
       city: 'Henderson',
       state: 'NV',
-      zip: '89052',
     },
-    gbpMapsUrl:
-      'https://www.google.com/maps/search/?api=1&query=3185+St+Rose+Pkwy+Suite+101+Henderson+NV+89052',
     /** Client-facing markets (office may be in Henderson). */
     serviceAreaLabel:
       'Las Vegas, Henderson, Summerlin, and surrounding Southern Nevada',

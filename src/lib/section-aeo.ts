@@ -26,7 +26,7 @@ export function sectionAeoLine(sectionId: string, sectionTitle: string): string 
     return `${agent.name} coordinates NV · CA · AZ luxury search and listing strategy from ${contact.officeAddress.city}, NV.`;
   }
   if (id.includes('contact') || id.includes('cta')) {
-    return `NAP: ${contact.officeAddress.street}, ${contact.officeAddress.city}, ${contact.officeAddress.state} ${contact.officeAddress.zip}.`;
+    return `${agent.name}, ${agent.brokerage}, Nevada License ${agent.license}.`;
   }
   if (id.includes('invest') || title.includes('invest')) {
     return `Investment dispositions use the same ${agent.listingAwards.toLowerCase()} as luxury resale listings.`;

@@ -126,21 +126,9 @@ const Footer: React.FC = () => {
                 </a>
               </li>
               <li className="text-sm pt-2">
-                {siteDetails.contact.officeAddress.street}
+                {siteDetails.agent.brokerage}
                 <br />
-                {siteDetails.contact.officeAddress.city},{' '}
-                {siteDetails.contact.officeAddress.state}{' '}
-                {siteDetails.contact.officeAddress.zip}
-              </li>
-              <li>
-                <a
-                  href={siteDetails.contact.gbpMapsUrl}
-                  className="hover:text-gold transition-colors text-sm underline"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Directions
-                </a>
+                Nevada License {siteDetails.agent.license}
               </li>
             </ul>
           </div>

@@ -14,7 +14,7 @@ export function GET() {
 ## Contact (NAP)
 - Phone: ${siteDetails.contact.primaryPhone}
 - Email: ${siteDetails.contact.email}
-- Office: ${siteDetails.contact.officeAddress.street}, ${siteDetails.contact.officeAddress.city}, ${siteDetails.contact.officeAddress.state} ${siteDetails.contact.officeAddress.zip}
+- Office: ${siteDetails.contact.officeAddress.city}, ${siteDetails.contact.officeAddress.state}
 - Service area: ${siteDetails.contact.serviceAreaLabel}; Nevada, California, and Arizona luxury markets
 
 ## Primary pages

@@ -16,7 +16,7 @@ export default function PageAeoGeoBlock({
   leadAnswer,
   heading = 'Service area & contact',
 }: PageAeoGeoBlockProps) {
-  const { officeAddress, serviceAreaLabel, primaryPhone, email, gbpMapsUrl } =
+  const { serviceAreaLabel, primaryPhone, email } =
     siteDetails.contact;
 
   return (
@@ -42,9 +42,7 @@ export default function PageAeoGeoBlock({
             <p className="text-gray-300">
               {siteDetails.agent.name}, {siteDetails.agent.brokerage}
               <br />
-              {officeAddress.street}
-              <br />
-              {officeAddress.city}, {officeAddress.state} {officeAddress.zip}
+              Nevada License {siteDetails.agent.license}
               <br />
               <a className="underline text-gold-light hover:text-gold" href={`tel:${primaryPhone}`}>
                 {primaryPhone}
@@ -52,15 +50,6 @@ export default function PageAeoGeoBlock({
               {' · '}
               <a className="underline text-gold-light hover:text-gold" href={`mailto:${email}`}>
                 {email}
-              </a>
-              <br />
-              <a
-                className="underline text-gold-light hover:text-gold mt-1 inline-block"
-                href={gbpMapsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Directions (Google Maps)
               </a>
             </p>
           </div>
